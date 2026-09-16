@@ -1,115 +1,66 @@
 import { motion } from "framer-motion";
 import {
-  SiPython,
-  SiMysql,
-  SiDart,
-  SiReact,
-  SiTypescript,
-  SiJavascript,
-  SiHtml5,
-  SiCss3,
-  SiLua,
-  SiRoblox,
-  SiNodedotjs,
-  SiGit
+  SiPython, SiMysql, SiDart, SiReact, SiTypescript, SiJavascript,
+  SiHtml5, SiLua, SiRoblox, SiNodedotjs, SiGit,
 } from "react-icons/si";
 import { useTranslation } from "react-i18next";
 import { Languages, TerminalSquare } from "lucide-react";
 
 export default function TechStack() {
   const { t } = useTranslation();
-  
-  const skillCategories = [
-    {
-      title: t('techstack.categories.0.title'),
-      skills: [
-        { name: "Python", icon: SiPython, color: "#3776AB", desc: t('techstack.categories.0.skills.0.desc') },
-        { name: "Node.js", icon: SiNodedotjs, color: "#339933", desc: t('techstack.categories.0.skills.1.desc') },
-        { name: "MySQL", icon: SiMysql, color: "#4479A1", desc: t('techstack.categories.0.skills.2.desc') },
-      ]
-    },
-    {
-      title: t('techstack.categories.1.title'),
-      skills: [
-        { name: "React", icon: SiReact, color: "#61DAFB", desc: t('techstack.categories.1.skills.0.desc') },
-        { name: "TypeScript", icon: SiTypescript, color: "#3178C6", desc: t('techstack.categories.1.skills.1.desc') },
-        { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E", desc: t('techstack.categories.1.skills.2.desc') },
-        { name: "HTML5/CSS3", icon: SiHtml5, color: "#E34F26", desc: t('techstack.categories.1.skills.3.desc') },
-      ]
-    },
-    {
-      title: t('techstack.categories.2.title'),
-      skills: [
-        { name: "Luau", icon: SiRoblox, color: "#00A2FF", desc: t('techstack.categories.2.skills.0.desc') },
-        { name: "Lua", icon: SiLua, color: "#000080", desc: t('techstack.categories.2.skills.1.desc') },
-        { name: "Dart", icon: SiDart, color: "#0175C2", desc: t('techstack.categories.2.skills.2.desc') },
-      ]
-    },
-    {
-      title: t('techstack.categories.3.title'),
-      skills: [
-        { name: "Git", icon: SiGit, color: "#F05032", desc: t('techstack.categories.3.skills.0.desc') },
-      ]
-    },
-    {
-      title: t('techstack.categories.4.title'),
-      skills: [
-        { name: t('techstack.categories.4.skills.0.name'), icon: Languages, color: "#9333ea", desc: t('techstack.categories.4.skills.0.desc') },
-        { name: t('techstack.categories.4.skills.1.name'), icon: Languages, color: "#d946ef", desc: t('techstack.categories.4.skills.1.desc') },
-        { name: t('techstack.categories.4.skills.2.name'), icon: Languages, color: "#ec4899", desc: t('techstack.categories.4.skills.2.desc') },
-      ]
-    }
+  const categories = [
+    { title: t("techstack.categories.0.title"), skills: [
+      { name: "Python", icon: SiPython, color: "#67e8f9", desc: t("techstack.categories.0.skills.0.desc") },
+      { name: "Node.js", icon: SiNodedotjs, color: "#7dd3fc", desc: t("techstack.categories.0.skills.1.desc") },
+      { name: "MySQL", icon: SiMysql, color: "#38bdf8", desc: t("techstack.categories.0.skills.2.desc") },
+    ] },
+    { title: t("techstack.categories.1.title"), skills: [
+      { name: "React", icon: SiReact, color: "#67e8f9", desc: t("techstack.categories.1.skills.0.desc") },
+      { name: "TypeScript", icon: SiTypescript, color: "#7dd3fc", desc: t("techstack.categories.1.skills.1.desc") },
+      { name: "JavaScript", icon: SiJavascript, color: "#bae6fd", desc: t("techstack.categories.1.skills.2.desc") },
+      { name: "HTML5/CSS3", icon: SiHtml5, color: "#38bdf8", desc: t("techstack.categories.1.skills.3.desc") },
+    ] },
+    { title: t("techstack.categories.2.title"), skills: [
+      { name: "Luau", icon: SiRoblox, color: "#67e8f9", desc: t("techstack.categories.2.skills.0.desc") },
+      { name: "Lua", icon: SiLua, color: "#7dd3fc", desc: t("techstack.categories.2.skills.1.desc") },
+      { name: "Dart", icon: SiDart, color: "#38bdf8", desc: t("techstack.categories.2.skills.2.desc") },
+    ] },
+    { title: t("techstack.categories.3.title"), skills: [
+      { name: "Git", icon: SiGit, color: "#67e8f9", desc: t("techstack.categories.3.skills.0.desc") },
+    ] },
+    { title: t("techstack.categories.4.title"), skills: [
+      { name: t("techstack.categories.4.skills.0.name"), icon: Languages, color: "#67e8f9", desc: t("techstack.categories.4.skills.0.desc") },
+      { name: t("techstack.categories.4.skills.1.name"), icon: Languages, color: "#7dd3fc", desc: t("techstack.categories.4.skills.1.desc") },
+      { name: t("techstack.categories.4.skills.2.name"), icon: Languages, color: "#38bdf8", desc: t("techstack.categories.4.skills.2.desc") },
+    ] },
   ];
 
   return (
-    <section className="py-12 bg-transparent relative">
-      {/* Decorative blurry spot */}
-      <div className="absolute top-1/2 left-0 w-96 h-96 bg-primary/10 rounded-full blur-[120px] pointer-events-none mix-blend-screen" />
-      
-      <div className="container mx-auto px-6 relative z-10">
-        <motion.div
-          className="max-w-3xl mb-20"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          <h2 className="text-sm font-bold tracking-widest text-primary uppercase mb-3 inline-flex items-center gap-2 bg-primary/10 px-4 py-1.5 rounded-full">
-            <TerminalSquare className="w-4 h-4" /> {t('techstack.badge')}
-          </h2>
-          <h3 className="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight">{t('techstack.title')}</h3>
-          <p className="text-lg text-muted-foreground font-light max-w-2xl">
-            {t('techstack.desc')}
-          </p>
+    <section className="relative py-8 md:py-14">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-14 max-w-3xl">
+          <span className="ice-kicker mb-5"><TerminalSquare className="h-3.5 w-3.5" />{t("techstack.badge")}</span>
+          <h1 className="mt-5 text-4xl font-black tracking-tight sm:text-6xl">{t("techstack.title")}</h1>
+          <p className="mt-6 text-lg leading-8 text-muted-foreground">{t("techstack.desc")}</p>
         </motion.div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
-          {skillCategories.map((category, idx) => (
-            <motion.div 
-              key={category.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.1 }}
-              className="bento-card group flex flex-col"
-            >
-              <h4 className="text-xl font-bold mb-6 text-foreground tracking-tight group-hover:text-primary transition-colors">{category.title}</h4>
-              <div className="flex flex-col gap-4 flex-grow">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {categories.map((category, index) => (
+            <motion.article key={category.title} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.06 }} className="rounded-3xl border border-primary/15 bg-slate-950/25 p-6 backdrop-blur-xl transition-all hover:border-primary/40 hover:bg-primary/[0.05]">
+              <h2 className="mb-6 text-xl font-bold tracking-tight">{category.title}</h2>
+              <div className="space-y-2">
                 {category.skills.map((skill) => (
-                  <div
-                    key={skill.name}
-                    className="flex items-start gap-4 p-3 rounded-2xl hover:bg-white/5 transition-colors duration-300"
-                  >
-                    <div className="mt-1 p-2.5 rounded-xl bg-background border border-white/5 shadow-inner flex items-center justify-center">
-                      <skill.icon className="w-5 h-5 transition-transform duration-300 group-hover:scale-110" style={{ color: skill.color }} />
+                  <div key={skill.name} className="flex gap-3 rounded-2xl border border-transparent p-3 transition-colors hover:border-primary/15 hover:bg-primary/[0.06]">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/15 bg-primary/10">
+                      <skill.icon className="h-5 w-5" style={{ color: skill.color }} />
                     </div>
-                    <div>
-                      <span className="font-bold text-foreground block mb-0.5">{skill.name}</span>
-                      <span className="text-xs text-muted-foreground/80 leading-relaxed font-medium">{skill.desc}</span>
+                    <div className="min-w-0">
+                      <h3 className="font-bold text-foreground">{skill.name}</h3>
+                      <p className="mt-1 text-xs leading-5 text-muted-foreground">{skill.desc}</p>
                     </div>
                   </div>
                 ))}
               </div>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
       </div>

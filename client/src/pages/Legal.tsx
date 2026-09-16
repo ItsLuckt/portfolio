@@ -8,10 +8,10 @@ export default function Legal() {
   const { t } = useTranslation();
 
   return (
-    <div className="min-h-screen bg-background text-foreground pt-20 pb-10 px-6">
-      <div className="container mx-auto max-w-3xl">
+    <div className="min-h-screen px-5 pb-20 pt-12 text-foreground sm:px-8">
+      <div className="mx-auto max-w-3xl">
         <Link href="/">
-          <Button variant="ghost" className="mb-8 pl-0 hover:pl-2 transition-all">
+          <Button variant="ghost" className="mb-8 pl-0 text-muted-foreground hover:pl-2 hover:text-primary">
             <ArrowLeft className="mr-2 h-4 w-4" /> {t('legal.back')}
           </Button>
         </Link>
@@ -21,11 +21,12 @@ export default function Legal() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <h1 className="text-3xl md:text-4xl font-bold mb-8 text-primary">{t('legal.title')}</h1>
+          <span className="ice-kicker">Documentation · Privacy</span>
+          <h1 className="mb-10 mt-5 text-4xl font-black tracking-tight sm:text-6xl">{t('legal.title')}</h1>
 
-          <div className="space-y-8 text-muted-foreground">
-            <section className="space-y-4">
-              <h2 className="text-xl font-semibold text-foreground">{t('legal.sections.0.title')}</h2>
+          <div className="space-y-4 text-muted-foreground">
+            <section className="rounded-3xl border border-primary/15 bg-slate-950/25 p-6 backdrop-blur-xl sm:p-8">
+              <h2 className="text-xl font-bold text-foreground">{t('legal.sections.0.title')}</h2>
               <p>
                 {t('legal.sections.0.content')}
               </p>
@@ -35,8 +36,8 @@ export default function Legal() {
               </p>
             </section>
 
-            <section className="space-y-4">
-              <h2 className="text-xl font-semibold text-foreground">{t('legal.sections.1.title')}</h2>
+            <section className="rounded-3xl border border-primary/15 bg-slate-950/25 p-6 backdrop-blur-xl sm:p-8">
+              <h2 className="text-xl font-bold text-foreground">{t('legal.sections.1.title')}</h2>
               <p>
                 {t('legal.sections.1.content')}<br />
                 Adresse : 340 S Lemon Ave #4133 Walnut, CA 91789, USA.<br />
@@ -44,15 +45,15 @@ export default function Legal() {
               </p>
             </section>
 
-            <section className="space-y-4">
-              <h2 className="text-xl font-semibold text-foreground">{t('legal.sections.2.title')}</h2>
+            <section className="rounded-3xl border border-primary/15 bg-slate-950/25 p-6 backdrop-blur-xl sm:p-8">
+              <h2 className="text-xl font-bold text-foreground">{t('legal.sections.2.title')}</h2>
               <p>
                 {t('legal.sections.2.content')}
               </p>
             </section>
 
-            <section className="space-y-4">
-              <h2 className="text-xl font-semibold text-foreground">{t('legal.sections.3.title')}</h2>
+            <section className="rounded-3xl border border-primary/15 bg-slate-950/25 p-6 backdrop-blur-xl sm:p-8">
+              <h2 className="text-xl font-bold text-foreground">{t('legal.sections.3.title')}</h2>
               <p>
                 {t('legal.sections.3.content')}
               </p>

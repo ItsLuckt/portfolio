@@ -2,117 +2,76 @@ import { motion } from "framer-motion";
 import { ExternalLink, ArrowUpRight, FolderGit2, Layers } from "lucide-react";
 import { SiGithub } from "react-icons/si";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { projects } from "@/data/projects";
+import { projects, type Project } from "@/data/projects";
 import { useTranslation } from "react-i18next";
 import { Link } from "wouter";
 
-const ProjectCard = ({ project, index, t }: { project: any, index: number, t: any }) => {
+function ProjectCard({ project, index, t }: { project: Project; index: number; t: (key: string, options?: Record<string, unknown>) => string }) {
+  const title = t(`projects_data.${project.slug}.title`, { defaultValue: project.title });
+  const description = t(`projects_data.${project.slug}.description`, { defaultValue: project.description });
+  const category = t(`projects_data.${project.slug}.category`, { defaultValue: project.category });
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
+    <motion.article
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="bento-card group p-0 flex flex-col md:flex-row gap-0 overflow-hidden mb-8 max-w-6xl mx-auto"
+      transition={{ delay: index * 0.1 }}
+      className="group relative overflow-hidden rounded-3xl border border-primary/15 bg-slate-950/25 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-primary/40"
     >
-      {/* Content */}
-      <div className="w-full md:w-1/2 p-8 md:p-12 flex flex-col justify-center order-2 md:order-1 relative z-10">
-        <Badge variant="secondary" className="bg-primary/10 text-primary border-primary/20 backdrop-blur-md font-bold tracking-wide uppercase w-fit mb-6">
-          {t(`projects_data.${project.slug}.category`, { defaultValue: project.category })}
-        </Badge>
-
-        <Link href={`/project/${project.slug}`}>
-          <h3 className="text-3xl md:text-5xl font-extrabold mb-6 tracking-tight group-hover:text-primary transition-colors flex items-center gap-3 cursor-pointer">
-            {t(`projects_data.${project.slug}.title`, { defaultValue: project.title })}
-            <ArrowUpRight className="w-8 h-8 opacity-0 -translate-x-4 translate-y-4 group-hover:opacity-100 group-hover:translate-x-0 group-hover:translate-y-0 transition-all text-primary duration-300" />
-          </h3>
-        </Link>
-        
-        <p className="text-muted-foreground leading-relaxed mb-8 text-lg font-light">
-          {t(`projects_data.${project.slug}.description`, { defaultValue: project.description })}
-        </p>
-        
-        <div className="flex flex-wrap gap-2 mb-10">
-          {project.tags.map((tag: string) => (
-            <span key={tag} className="text-xs font-bold font-mono text-secondary-foreground bg-white/5 border border-white/10 px-3 py-1.5 rounded-full">
-              {tag}
-            </span>
-          ))}
-        </div>
-        
-        <div className="flex gap-4 mt-auto">
-          {project.links.demo !== "#" && (
-            <Button 
-              className="rounded-full h-12 px-8 shadow-[0_0_15px_rgba(147,51,234,0.3)] hover:shadow-[0_0_25px_rgba(147,51,234,0.5)] hover:-translate-y-1 transition-all duration-300"
-              onClick={() => window.open(project.links.demo, "_blank")}
-            >
-              <ExternalLink className="w-4 h-4 mr-2" /> 
-              {t('projects.btn_visit')}
-            </Button>
+      <div className="grid md:grid-cols-[0.9fr_1.1fr]">
+        <div className="relative min-h-64 overflow-hidden border-b border-primary/10 md:border-b-0 md:border-r">
+          {project.images?.length ? (
+            <img src={project.images[0]} alt={title} loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-75 transition duration-700 group-hover:scale-105 group-hover:opacity-100" />
+          ) : (
+            <div className="absolute inset-0 flex items-center justify-center bg-primary/5"><FolderGit2 className="h-20 w-20 text-primary/20" /></div>
           )}
-          {project.links.github && project.links.github !== "#" && (
-            <Button 
-              variant="outline" 
-              className="rounded-full h-12 px-8 bg-transparent border-white/20 hover:bg-white/10 hover:border-white/30 hover:-translate-y-1 transition-all duration-300"
-              onClick={() => window.open(project.links.github, "_blank")}
-            >
-              <SiGithub className="w-4 h-4 mr-2" /> 
-              {t('projects.btn_code')}
-            </Button>
-          )}
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent" />
+          <div className="absolute bottom-5 left-5 font-mono text-xs font-bold uppercase tracking-[0.18em] text-cyan-100/70">{String(index + 1).padStart(2, "0")} / 03</div>
         </div>
-      </div>
 
-      {/* Visual / Thumbnail */}
-      <div className="w-full md:w-1/2 aspect-video md:aspect-auto bg-background/50 relative flex-shrink-0 order-1 md:order-2 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-secondary/80 to-transparent md:from-secondary md:via-secondary/50 md:to-transparent z-10 pointer-events-none hidden md:block"></div>
-        <div className="absolute inset-0 bg-gradient-to-t from-secondary/80 to-transparent z-10 pointer-events-none md:hidden"></div>
-        
-        {project.images && project.images.length > 0 ? (
-          <img 
-            src={project.images[0]} 
-            alt={project.title}
-            className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
-          />
-        ) : (
-          <div className="absolute inset-0 flex items-center justify-center bg-secondary/30">
-            <FolderGit2 className="w-24 h-24 text-primary/20" />
+        <div className="flex flex-col p-7 sm:p-9">
+          <span className="ice-kicker w-fit">{category}</span>
+          <Link href={`/project/${project.slug}`} className="mt-5 block">
+            <h2 className="flex items-center gap-2 text-2xl font-black tracking-tight transition-colors group-hover:text-primary sm:text-3xl">
+              {title}
+              <ArrowUpRight className="h-5 w-5 text-primary/45 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-primary" />
+            </h2>
+          </Link>
+          <p className="mt-4 flex-1 leading-7 text-muted-foreground">{description}</p>
+          <div className="mt-7 flex flex-wrap gap-2">
+            {project.tags.map((tag) => <span key={tag} className="rounded-full border border-primary/15 bg-primary/5 px-2.5 py-1 font-mono text-[0.65rem] font-bold text-cyan-100/65">{tag}</span>)}
           </div>
-        )}
+          <div className="mt-8 flex flex-wrap gap-3 border-t border-primary/15 pt-5">
+            {project.links.demo !== "#" && (
+              <a href={project.links.demo} target="_blank" rel="noopener noreferrer">
+                <Button className="rounded-xl bg-primary text-primary-foreground hover:bg-primary/90"><ExternalLink className="mr-2 h-4 w-4" />{t("projects.btn_visit")}</Button>
+              </a>
+            )}
+            {project.links.github && project.links.github !== "#" && (
+              <a href={project.links.github} target="_blank" rel="noopener noreferrer">
+                <Button variant="outline" className="rounded-xl border-primary/20 bg-transparent hover:border-primary/50 hover:bg-primary/10"><SiGithub className="mr-2 h-4 w-4" />{t("projects.btn_code")}</Button>
+              </a>
+            )}
+          </div>
+        </div>
       </div>
-    </motion.div>
+    </motion.article>
   );
-};
+}
 
 export default function Projects() {
   const { t } = useTranslation();
-
   return (
-    <section className="py-12 bg-transparent relative">
-      {/* Decorative right blurry spot */}
-      <div className="absolute top-1/3 right-0 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[150px] pointer-events-none mix-blend-screen" />
-
-      <div className="container mx-auto px-6 relative z-10">
-        <motion.div 
-          className="max-w-3xl mb-20 mx-auto text-center"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          <h2 className="text-sm font-bold tracking-widest text-primary uppercase mb-3 inline-flex items-center gap-2 bg-primary/10 px-4 py-1.5 rounded-full">
-            <Layers className="w-4 h-4" /> {t('projects.badge')}
-          </h2>
-          <h3 className="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight">{t('projects.title')}</h3>
-          <p className="text-xl text-muted-foreground font-light">
-            {t('projects.desc')}
-          </p>
+    <section className="relative py-8 md:py-14">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-14 max-w-3xl">
+          <span className="ice-kicker mb-5"><Layers className="h-3.5 w-3.5" />{t("projects.badge")}</span>
+          <h1 className="mt-5 text-4xl font-black tracking-tight sm:text-6xl">{t("projects.title")}</h1>
+          <p className="mt-6 text-lg leading-8 text-muted-foreground">{t("projects.desc")}</p>
         </motion.div>
-
-        <div className="flex flex-col">
-          {projects.map((project, index) => (
-            <ProjectCard key={project.slug} project={project} index={index} t={t} />
-          ))}
+        <div className="space-y-5">
+          {projects.map((project, index) => <ProjectCard key={project.slug} project={project} index={index} t={t} />)}
         </div>
       </div>
     </section>

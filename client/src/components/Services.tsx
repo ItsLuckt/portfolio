@@ -1,78 +1,51 @@
 import { motion } from "framer-motion";
-import { Code2, Server, Gamepad2, Blocks } from "lucide-react";
+import { Code2, Server, Gamepad2, Blocks, ArrowUpRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 export default function Services() {
   const { t } = useTranslation();
-  
   const services = [
-    {
-      title: t('services.items.0.title'),
-      description: t('services.items.0.desc'),
-      icon: Code2,
-      tech: t('services.items.0.tech')
-    },
-    {
-      title: t('services.items.1.title'),
-      description: t('services.items.1.desc'),
-      icon: Server,
-      tech: t('services.items.1.tech')
-    },
-    {
-      title: t('services.items.2.title'),
-      description: t('services.items.2.desc'),
-      icon: Gamepad2,
-      tech: t('services.items.2.tech')
-    },
-    {
-      title: t('services.items.3.title'),
-      description: t('services.items.3.desc'),
-      icon: Blocks,
-      tech: t('services.items.3.tech')
-    }
+    { title: t("services.items.0.title"), description: t("services.items.0.desc"), icon: Code2, tech: t("services.items.0.tech"), index: "01" },
+    { title: t("services.items.1.title"), description: t("services.items.1.desc"), icon: Server, tech: t("services.items.1.tech"), index: "02" },
+    { title: t("services.items.2.title"), description: t("services.items.2.desc"), icon: Gamepad2, tech: t("services.items.2.tech"), index: "03" },
+    { title: t("services.items.3.title"), description: t("services.items.3.desc"), icon: Blocks, tech: t("services.items.3.tech"), index: "04" },
   ];
 
   return (
-    <section className="py-12 relative bg-transparent backdrop-blur-sm">
-      <div className="container mx-auto px-6 relative z-10">
-        <motion.div 
-          className="max-w-3xl mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          <h2 className="text-sm font-semibold tracking-wider text-primary uppercase mb-3">{t('services.badge')}</h2>
-          <h3 className="text-3xl md:text-5xl font-bold mb-6 tracking-tight">{t('services.title')}</h3>
-          <p className="text-lg text-muted-foreground leading-relaxed font-light">
-            {t('services.desc')}
-          </p>
+    <section className="relative py-8 md:py-14">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-14 max-w-3xl">
+          <span className="ice-kicker mb-5">{t("services.badge")}</span>
+          <h1 className="mt-5 text-4xl font-black tracking-tight sm:text-6xl">{t("services.title")}</h1>
+          <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">{t("services.desc")}</p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid gap-4 md:grid-cols-2">
           {services.map((service, index) => (
-            <motion.div
-              key={index}
+            <motion.article
+              key={service.title}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.1, duration: 0.5 }}
-              className="glass-card rounded-2xl p-8 group relative overflow-hidden"
+              transition={{ delay: index * 0.08 }}
+              className="group relative overflow-hidden rounded-3xl border border-primary/15 bg-slate-950/25 p-7 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-primary/45 hover:bg-primary/[0.07] sm:p-9"
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-fuchsia-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              
-              <div className="relative z-10 flex flex-col h-full">
-                <div className="mb-6 inline-flex p-4 rounded-xl bg-primary/10 text-primary w-fit group-hover:scale-110 group-hover:bg-primary/20 transition-all duration-300">
-                  <service.icon className="w-6 h-6" />
+              <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-cyan-400/10 blur-3xl transition-all group-hover:bg-cyan-300/20" />
+              <div className="relative flex h-full flex-col">
+                <div className="mb-12 flex items-start justify-between">
+                  <div className="rounded-2xl border border-primary/20 bg-primary/10 p-3.5 text-primary transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110">
+                    <service.icon className="h-6 w-6" />
+                  </div>
+                  <span className="font-mono text-xs font-bold tracking-[0.25em] text-primary/55">{service.index}</span>
                 </div>
-                <h4 className="text-2xl font-bold mb-4 text-foreground">{service.title}</h4>
-                <p className="text-muted-foreground leading-relaxed flex-grow mb-8 font-light">
-                  {service.description}
-                </p>
-                <div className="pt-5 border-t border-border/40 mt-auto">
-                  <span className="text-xs font-mono text-muted-foreground/80 bg-secondary/50 px-3 py-1.5 rounded-full">{service.tech}</span>
+                <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{service.title}</h2>
+                <p className="mt-4 flex-1 leading-7 text-muted-foreground">{service.description}</p>
+                <div className="mt-8 flex items-center justify-between border-t border-primary/15 pt-5">
+                  <span className="font-mono text-xs font-bold uppercase tracking-wider text-cyan-200/65">{service.tech}</span>
+                  <ArrowUpRight className="h-5 w-5 text-primary/50 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-primary" />
                 </div>
               </div>
-            </motion.div>
+            </motion.article>
           ))}
         </div>
       </div>

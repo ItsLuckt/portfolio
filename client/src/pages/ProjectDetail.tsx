@@ -33,13 +33,13 @@ export default function ProjectDetail() {
   const features = t(`projects_data.${project.slug}.features`, { returnObjects: true, defaultValue: project.features }) as string[];
 
   return (
-    <div className="min-h-screen bg-background text-foreground pt-24 pb-20">
+    <div className="min-h-screen px-5 pb-20 pt-12 text-foreground sm:px-8">
       {/* Background decoration */}
       <div className={`absolute top-0 left-0 right-0 h-[50vh] bg-gradient-to-b ${project.color} opacity-10 -z-10 blur-3xl`} />
 
-      <div className="container mx-auto px-6 max-w-4xl">
+      <div className="mx-auto max-w-5xl">
         <Link href="/projects">
-          <Button variant="ghost" className="mb-8 pl-0 hover:pl-2 transition-all group">
+          <Button variant="ghost" className="mb-8 pl-0 text-muted-foreground hover:pl-2 hover:text-primary transition-all group">
             <ArrowLeft className="mr-2 h-4 w-4 group-hover:-translate-x-1 transition-transform" /> {t('project_detail.back')}
           </Button>
         </Link>
@@ -49,28 +49,28 @@ export default function ProjectDetail() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <div className="flex flex-wrap gap-2 mb-6">
-            <Badge variant="outline" className="text-primary border-primary/30 px-3 py-1 text-sm">
+          <div className="mb-6 flex flex-wrap gap-2">
+            <Badge variant="outline" className="border-primary/30 px-3 py-1 text-sm text-primary">
               {category}
             </Badge>
             {project.tags.map((tag: string) => (
-              <Badge key={tag} variant="secondary" className="bg-secondary/50">
+              <Badge key={tag} variant="secondary" className="border border-primary/15 bg-primary/5">
                 {tag}
               </Badge>
             ))}
           </div>
 
-          <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+          <h1 className="mb-6 text-4xl font-black leading-tight tracking-tight sm:text-6xl">
             {title}
           </h1>
 
-          <p className="text-xl text-muted-foreground mb-12 leading-relaxed">
+          <p className="mb-12 max-w-4xl text-xl leading-relaxed text-muted-foreground">
             {longDescription}
           </p>
 
           <div className="grid md:grid-cols-3 gap-8 mb-16">
             <div className="md:col-span-2 space-y-8">
-              <div className="bg-secondary/20 rounded-2xl p-8 border border-white/5 backdrop-blur-sm">
+              <div className="rounded-3xl border border-primary/15 bg-slate-950/25 p-8 backdrop-blur-xl">
                 <h2 className="text-2xl font-bold mb-6 flex items-center">
                   <CheckCircle2 className="mr-3 text-primary" />
                   {t('project_detail.features')}
@@ -87,7 +87,7 @@ export default function ProjectDetail() {
             </div>
 
             <div className="space-y-6">
-              <div className="bg-secondary/20 rounded-2xl p-6 border border-white/5 sticky top-24">
+              <div className="sticky top-8 rounded-3xl border border-primary/15 bg-slate-950/25 p-6 backdrop-blur-xl">
                 <h3 className="font-bold text-lg mb-4">{t('project_detail.links')}</h3>
                 <div className="space-y-3">
                   <Button 

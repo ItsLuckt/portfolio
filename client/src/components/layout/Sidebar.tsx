@@ -28,13 +28,13 @@ function LogoMark({ size = 40 }: { size?: number }) {
     <svg width={size} height={size} viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id={g1} x1="2" y1="2" x2="38" y2="38" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#c084fc" />
-          <stop offset="55%" stopColor="#818cf8" />
+          <stop offset="0%" stopColor="#a5f3fc" />
+          <stop offset="55%" stopColor="#67e8f9" />
           <stop offset="100%" stopColor="#38bdf8" />
         </linearGradient>
         <linearGradient id={g2} x1="38" y1="2" x2="2" y2="38" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#a855f7" stopOpacity="0.4" />
-          <stop offset="100%" stopColor="#6366f1" stopOpacity="0.2" />
+          <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.4" />
+          <stop offset="100%" stopColor="#0284c7" stopOpacity="0.2" />
         </linearGradient>
         <filter id={glow} x="-40%" y="-40%" width="180%" height="180%">
           <feGaussianBlur stdDeviation="2.5" result="blur" />
@@ -67,8 +67,8 @@ function LogoMark({ size = 40 }: { size?: number }) {
       <rect x="13.5" y="25" width="13" height="4" rx="2" fill={`url(#${g1})`} filter={`url(#${glow})`} />
 
       {/* Accent dots at hex vertices */}
-      <circle cx="20" cy="2" r="2"   fill="#c084fc" opacity="0.9" />
-      <circle cx="36" cy="20" r="1.5" fill="#818cf8" opacity="0.85" />
+      <circle cx="20" cy="2" r="2"   fill="#a5f3fc" opacity="0.9" />
+      <circle cx="36" cy="20" r="1.5" fill="#67e8f9" opacity="0.85" />
       <circle cx="4"  cy="20" r="1.2" fill="#38bdf8" opacity="0.7" />
     </svg>
   );
@@ -82,7 +82,7 @@ function LogoWordmark({ size = "text-xl" }: { size?: string }) {
       <span
         className="text-transparent bg-clip-text"
         style={{
-          backgroundImage: "linear-gradient(135deg, #a855f7 0%, #6366f1 60%, #38bdf8 100%)",
+          backgroundImage: "linear-gradient(135deg, #a5f3fc 0%, #22d3ee 60%, #38bdf8 100%)",
         }}
       >
         Luckt
@@ -116,7 +116,7 @@ export default function Sidebar() {
     <>
       {/* ── Mobile top bar ─────────────────────────────────── */}
       <div className="md:hidden fixed top-0 left-0 right-0 h-16 z-50 flex items-center justify-between px-5"
-        style={{ background: "rgba(10,5,20,0.85)", backdropFilter: "blur(20px)", borderBottom: "1px solid rgba(168,85,247,0.12)" }}
+        style={{ background: "rgba(3,15,28,0.88)", backdropFilter: "blur(20px)", borderBottom: "1px solid rgba(103,232,249,0.12)" }}
       >
         <Link href="/">
           <div className="flex items-center gap-2.5 cursor-pointer">
@@ -139,8 +139,8 @@ export default function Sidebar() {
       <motion.aside
         className="hidden md:flex flex-col w-60 h-screen relative z-40 overflow-hidden"
         style={{
-          background: "linear-gradient(180deg, rgba(15,7,30,0.96) 0%, rgba(10,5,20,0.98) 100%)",
-          borderRight: "1px solid rgba(168,85,247,0.1)",
+          background: "linear-gradient(180deg, rgba(4,17,31,0.97) 0%, rgba(3,10,20,0.99) 100%)",
+          borderRight: "1px solid rgba(103,232,249,0.12)",
         }}
         initial={{ x: -240 }}
         animate={{ x: 0 }}
@@ -148,10 +148,10 @@ export default function Sidebar() {
       >
         {/* Ambient glow top-left */}
         <div className="absolute top-0 left-0 w-48 h-48 rounded-full pointer-events-none"
-          style={{ background: "radial-gradient(circle, rgba(168,85,247,0.12) 0%, transparent 70%)" }} />
+          style={{ background: "radial-gradient(circle, rgba(34,211,238,0.12) 0%, transparent 70%)" }} />
         {/* Ambient glow bottom */}
         <div className="absolute bottom-0 right-0 w-40 h-40 rounded-full pointer-events-none"
-          style={{ background: "radial-gradient(circle, rgba(99,102,241,0.1) 0%, transparent 70%)" }} />
+          style={{ background: "radial-gradient(circle, rgba(14,165,233,0.1) 0%, transparent 70%)" }} />
 
         {/* ── Logo ── */}
         <div className="px-6 pt-7 pb-6">
@@ -180,7 +180,7 @@ export default function Sidebar() {
         </div>
 
         {/* Divider */}
-        <div className="mx-5 h-px mb-4" style={{ background: "linear-gradient(90deg, transparent, rgba(168,85,247,0.25), transparent)" }} />
+        <div className="mx-5 h-px mb-4" style={{ background: "linear-gradient(90deg, transparent, rgba(103,232,249,0.25), transparent)" }} />
 
         {/* ── Nav links ── */}
         <nav className="flex flex-col gap-1 px-3 flex-grow">
@@ -201,7 +201,7 @@ export default function Sidebar() {
                     <motion.div
                       layoutId="nav-active-bg"
                       className="absolute inset-0 rounded-xl"
-                      style={{ background: "linear-gradient(135deg, rgba(168,85,247,0.15), rgba(99,102,241,0.08))", border: "1px solid rgba(168,85,247,0.2)" }}
+                      style={{ background: "linear-gradient(135deg, rgba(34,211,238,0.15), rgba(14,165,233,0.08))", border: "1px solid rgba(103,232,249,0.2)" }}
                       transition={{ type: "spring", stiffness: 350, damping: 30 }}
                     />
                   )}
@@ -211,14 +211,14 @@ export default function Sidebar() {
                     <motion.div
                       layoutId="nav-accent-bar"
                       className="absolute left-0 top-2 bottom-2 w-[3px] rounded-full"
-                      style={{ background: "linear-gradient(180deg, #a855f7, #6366f1)" }}
+                      style={{ background: "linear-gradient(180deg, #67e8f9, #0284c7)" }}
                       transition={{ type: "spring", stiffness: 350, damping: 30 }}
                     />
                   )}
 
                   {/* Hover background */}
                   <div className={`absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-200 ${isActive ? "hidden" : ""}`}
-                    style={{ background: "rgba(168,85,247,0.06)" }} />
+                    style={{ background: "rgba(34,211,238,0.06)" }} />
 
                   <link.icon className={`w-[18px] h-[18px] relative z-10 transition-colors ${isActive ? "text-primary" : "group-hover:text-foreground/80"}`} />
                   <span className="text-sm font-medium relative z-10 tracking-wide">{link.name}</span>
@@ -227,7 +227,7 @@ export default function Sidebar() {
                   {isActive && (
                     <motion.div
                       className="ml-auto w-1.5 h-1.5 rounded-full relative z-10"
-                      style={{ background: "linear-gradient(135deg, #a855f7, #6366f1)" }}
+                      style={{ background: "linear-gradient(135deg, #67e8f9, #0284c7)" }}
                       animate={{ opacity: [1, 0.4, 1] }}
                       transition={{ duration: 2, repeat: Infinity }}
                     />
@@ -246,7 +246,7 @@ export default function Sidebar() {
           transition={{ delay: 0.9 }}
         >
           {/* Divider */}
-          <div className="mb-4 h-px" style={{ background: "linear-gradient(90deg, transparent, rgba(168,85,247,0.2), transparent)" }} />
+          <div className="mb-4 h-px" style={{ background: "linear-gradient(90deg, transparent, rgba(103,232,249,0.2), transparent)" }} />
 
           <div className="flex items-center justify-between gap-3">
             {/* Status badge */}
@@ -276,7 +276,7 @@ export default function Sidebar() {
                 align="end"
                 side="top"
                 className="rounded-xl border-white/10 min-w-[140px]"
-                style={{ background: "rgba(15,7,30,0.95)", backdropFilter: "blur(16px)" }}
+                style={{ background: "rgba(4,17,31,0.97)", backdropFilter: "blur(16px)" }}
               >
                 <DropdownMenuItem onClick={() => changeLanguage("fr")} className="cursor-pointer rounded-lg focus:bg-primary/20 text-sm">
                   🇫🇷 Français
@@ -318,8 +318,8 @@ export default function Sidebar() {
                         isActive ? "text-primary" : "text-foreground/80"
                       }`}
                       style={isActive ? {
-                        background: "linear-gradient(135deg, rgba(168,85,247,0.15), rgba(99,102,241,0.08))",
-                        border: "1px solid rgba(168,85,247,0.2)",
+                        background: "linear-gradient(135deg, rgba(34,211,238,0.15), rgba(14,165,233,0.08))",
+                        border: "1px solid rgba(103,232,249,0.2)",
                       } : {
                         background: "rgba(255,255,255,0.03)",
                         border: "1px solid rgba(255,255,255,0.06)",
@@ -327,7 +327,7 @@ export default function Sidebar() {
                     >
                       {isActive && (
                         <div className="absolute left-0 top-3 bottom-3 w-1 rounded-full"
-                          style={{ background: "linear-gradient(180deg, #a855f7, #6366f1)" }} />
+                          style={{ background: "linear-gradient(180deg, #67e8f9, #0284c7)" }} />
                       )}
                       <link.icon className={`w-5 h-5 ${isActive ? "text-primary" : "text-muted-foreground"}`} />
                       <span className="text-lg font-semibold tracking-wide">{link.name}</span>
