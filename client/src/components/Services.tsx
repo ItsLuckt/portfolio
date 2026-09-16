@@ -1,53 +1,31 @@
 import { motion } from "framer-motion";
-import { Code2, Server, Gamepad2, Blocks, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Blocks, Code2, Gamepad2, Server } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 export default function Services() {
   const { t } = useTranslation();
   const services = [
-    { title: t("services.items.0.title"), description: t("services.items.0.desc"), icon: Code2, tech: t("services.items.0.tech"), index: "01" },
-    { title: t("services.items.1.title"), description: t("services.items.1.desc"), icon: Server, tech: t("services.items.1.tech"), index: "02" },
-    { title: t("services.items.2.title"), description: t("services.items.2.desc"), icon: Gamepad2, tech: t("services.items.2.tech"), index: "03" },
-    { title: t("services.items.3.title"), description: t("services.items.3.desc"), icon: Blocks, tech: t("services.items.3.tech"), index: "04" },
+    { number: "01", title: t("services.items.0.title"), description: t("services.items.0.desc"), tech: t("services.items.0.tech"), icon: Code2 },
+    { number: "02", title: t("services.items.1.title"), description: t("services.items.1.desc"), tech: t("services.items.1.tech"), icon: Server },
+    { number: "03", title: t("services.items.2.title"), description: t("services.items.2.desc"), tech: t("services.items.2.tech"), icon: Gamepad2 },
+    { number: "04", title: t("services.items.3.title"), description: t("services.items.3.desc"), tech: t("services.items.3.tech"), icon: Blocks },
   ];
 
   return (
-    <section className="relative py-8 md:py-14">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-14 max-w-3xl">
-          <span className="ice-kicker mb-5">{t("services.badge")}</span>
-          <h1 className="mt-5 text-4xl font-black tracking-tight sm:text-6xl">{t("services.title")}</h1>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-muted-foreground">{t("services.desc")}</p>
-        </motion.div>
-
-        <div className="grid gap-4 md:grid-cols-2">
-          {services.map((service, index) => (
-            <motion.article
-              key={service.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.08 }}
-              className="group relative overflow-hidden rounded-3xl border border-primary/15 bg-slate-950/25 p-7 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-primary/45 hover:bg-primary/[0.07] sm:p-9"
-            >
-              <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-cyan-400/10 blur-3xl transition-all group-hover:bg-cyan-300/20" />
-              <div className="relative flex h-full flex-col">
-                <div className="mb-12 flex items-start justify-between">
-                  <div className="rounded-2xl border border-primary/20 bg-primary/10 p-3.5 text-primary transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110">
-                    <service.icon className="h-6 w-6" />
-                  </div>
-                  <span className="font-mono text-xs font-bold tracking-[0.25em] text-primary/55">{service.index}</span>
-                </div>
-                <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{service.title}</h2>
-                <p className="mt-4 flex-1 leading-7 text-muted-foreground">{service.description}</p>
-                <div className="mt-8 flex items-center justify-between border-t border-primary/15 pt-5">
-                  <span className="font-mono text-xs font-bold uppercase tracking-wider text-cyan-200/65">{service.tech}</span>
-                  <ArrowUpRight className="h-5 w-5 text-primary/50 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-primary" />
-                </div>
-              </div>
-            </motion.article>
-          ))}
-        </div>
+    <section className="mx-auto max-w-[1440px] px-5 py-16 sm:px-10 lg:px-16">
+      <header className="grid gap-8 border-b border-foreground/15 pb-12 md:grid-cols-[0.4fr_1fr] md:items-end">
+        <span className="text-xs font-black uppercase tracking-[0.25em] text-primary">02 / Expertise</span>
+        <div><h1 className="max-w-4xl text-4xl font-black uppercase leading-[0.9] tracking-[-0.06em] sm:text-7xl">{t("services.title")}</h1><p className="mt-6 max-w-xl text-base leading-7 text-muted-foreground">{t("services.desc")}</p></div>
+      </header>
+      <div className="mt-12 divide-y divide-foreground/15 border-y border-foreground/15">
+        {services.map((service, index) => (
+          <motion.article key={service.number} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.06 }} className="group grid gap-6 py-8 transition-colors hover:bg-primary hover:text-primary-foreground md:grid-cols-[0.18fr_0.55fr_1fr_0.2fr] md:items-center md:gap-8">
+            <span className="font-mono text-sm font-bold text-primary group-hover:text-primary-foreground/70">{service.number}</span>
+            <div className="flex items-center gap-4"><service.icon className="h-7 w-7 text-primary group-hover:text-primary-foreground" /><h2 className="text-2xl font-black uppercase tracking-tight">{service.title}</h2></div>
+            <p className="max-w-xl text-sm leading-7 text-muted-foreground group-hover:text-primary-foreground/75">{service.description}</p>
+            <div className="flex items-center justify-between gap-4 md:block md:text-right"><span className="text-xs font-bold uppercase tracking-wider text-foreground/50 group-hover:text-primary-foreground/60">{service.tech}</span><ArrowUpRight className="ml-auto h-5 w-5 text-primary group-hover:text-primary-foreground" /></div>
+          </motion.article>
+        ))}
       </div>
     </section>
   );

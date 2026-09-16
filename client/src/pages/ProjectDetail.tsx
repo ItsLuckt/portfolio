@@ -70,7 +70,7 @@ export default function ProjectDetail() {
 
           <div className="grid md:grid-cols-3 gap-8 mb-16">
             <div className="md:col-span-2 space-y-8">
-              <div className="rounded-3xl border border-primary/15 bg-slate-950/25 p-8 backdrop-blur-xl">
+              <div className="border-y border-foreground/15 py-8">
                 <h2 className="text-2xl font-bold mb-6 flex items-center">
                   <CheckCircle2 className="mr-3 text-primary" />
                   {t('project_detail.features')}
@@ -87,7 +87,7 @@ export default function ProjectDetail() {
             </div>
 
             <div className="space-y-6">
-              <div className="sticky top-8 rounded-3xl border border-primary/15 bg-slate-950/25 p-6 backdrop-blur-xl">
+              <div className="sticky top-8 border-t-2 border-primary p-6">
                 <h3 className="font-bold text-lg mb-4">{t('project_detail.links')}</h3>
                 <div className="space-y-3">
                   <Button 

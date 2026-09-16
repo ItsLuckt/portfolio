@@ -61,9 +61,9 @@ function App() {
       <QueryClientProvider client={queryClient}>
         <TooltipProvider>
           <AnimatedBackground />
-          <div className="flex h-screen overflow-hidden">
+          <div className="min-h-screen">
             <Sidebar />
-            <div id="main-scroll-area" className="flex-1 overflow-y-auto relative pb-24 md:pb-0 pt-16 md:pt-0">
+            <div id="main-scroll-area" className="relative min-h-screen overflow-x-hidden pb-16 pt-[76px]">
               <Router />
             </div>
           </div>

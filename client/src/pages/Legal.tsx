@@ -25,7 +25,7 @@ export default function Legal() {
           <h1 className="mb-10 mt-5 text-4xl font-black tracking-tight sm:text-6xl">{t('legal.title')}</h1>
 
           <div className="space-y-4 text-muted-foreground">
-            <section className="rounded-3xl border border-primary/15 bg-slate-950/25 p-6 backdrop-blur-xl sm:p-8">
+            <section className="border-t border-foreground/15 py-6 sm:py-8">
               <h2 className="text-xl font-bold text-foreground">{t('legal.sections.0.title')}</h2>
               <p>
                 {t('legal.sections.0.content')}
@@ -36,7 +36,7 @@ export default function Legal() {
               </p>
             </section>
 
-            <section className="rounded-3xl border border-primary/15 bg-slate-950/25 p-6 backdrop-blur-xl sm:p-8">
+            <section className="border-t border-foreground/15 py-6 sm:py-8">
               <h2 className="text-xl font-bold text-foreground">{t('legal.sections.1.title')}</h2>
               <p>
                 {t('legal.sections.1.content')}<br />
@@ -45,14 +45,14 @@ export default function Legal() {
               </p>
             </section>
 
-            <section className="rounded-3xl border border-primary/15 bg-slate-950/25 p-6 backdrop-blur-xl sm:p-8">
+            <section className="border-t border-foreground/15 py-6 sm:py-8">
               <h2 className="text-xl font-bold text-foreground">{t('legal.sections.2.title')}</h2>
               <p>
                 {t('legal.sections.2.content')}
               </p>
             </section>
 
-            <section className="rounded-3xl border border-primary/15 bg-slate-950/25 p-6 backdrop-blur-xl sm:p-8">
+            <section className="border-t border-foreground/15 py-6 sm:py-8">
               <h2 className="text-xl font-bold text-foreground">{t('legal.sections.3.title')}</h2>
               <p>
                 {t('legal.sections.3.content')}
