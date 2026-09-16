@@ -1,0 +1,574 @@
+Je souhaite réaliser une refonte complète de mon portfolio personnel existant.
+
+L'objectif n'est pas de simplement modifier les couleurs ou quelques composants. Je souhaite créer une nouvelle identité visuelle, une nouvelle interface UI/UX et une refonte graphique complète de l'ensemble du site, tout en conservant les fonctionnalités actuellement présentes.
+
+## 1. Technologies
+
+Le nouveau portfolio doit être développé avec une stack moderne basée sur :
+
+* TypeScript
+* React
+* HTML5
+* CSS moderne
+* Vite si pertinent pour le projet
+
+Utiliser une architecture React propre et modulaire.
+
+Privilégier :
+
+* composants réutilisables
+* typage TypeScript strict
+* séparation claire entre composants, pages, données et logique métier
+* hooks React lorsque nécessaire
+* gestion propre de l'état
+* code facilement maintenable
+
+Éviter JavaScript non typé lorsque TypeScript peut être utilisé.
+
+Ne pas utiliser une technologie inutilement complexe simplement pour ajouter des dépendances.
+
+Les bibliothèques supplémentaires peuvent être utilisées lorsqu'elles apportent une réelle valeur au projet.
+
+---
+
+# 2. Analyse du projet existant
+
+Avant de modifier le code, analyser entièrement le portfolio actuel.
+
+Identifier :
+
+* architecture actuelle
+* pages existantes
+* composants
+* fonctionnalités
+* dépendances
+* API utilisées
+* services externes
+* système de styles
+* données
+* formulaires
+* animations
+* éventuel backend
+* éventuels problèmes de sécurité
+* éventuels problèmes d'accessibilité
+* éventuels problèmes de performances
+* éventuels problèmes liés à la confidentialité
+
+Ne pas commencer directement par supprimer ou remplacer du code.
+
+Je veux d'abord que la structure et le fonctionnement du portfolio existant soient compris.
+
+La refonte graphique ne doit pas entraîner la perte de fonctionnalités.
+
+---
+
+# 3. Direction artistique
+
+Créer une identité visuelle complètement nouvelle inspirée de :
+
+* la glace
+* le froid
+* le bleu
+* le cyan
+* la technologie
+* le futurisme
+* le verre
+* les cristaux
+* la lumière froide
+
+Le résultat doit être moderne, professionnel, élégant et technologique.
+
+Éviter un rendu enfantin ou trop littéralement basé sur la neige.
+
+La palette principale doit utiliser différentes nuances de :
+
+* bleu nuit
+* bleu profond
+* bleu
+* bleu clair
+* cyan
+* blanc
+* gris froid
+
+Utiliser des dégradés et des effets lumineux subtils.
+
+Le design peut utiliser du glassmorphism, mais de manière maîtrisée.
+
+Les interfaces doivent conserver une bonne lisibilité et une hiérarchie visuelle claire.
+
+---
+
+# 4. Fond animé
+
+Le fond du portfolio doit être animé.
+
+Il s'agit d'un élément important de l'identité visuelle du site et non d'une simple décoration ajoutée à la fin.
+
+Créer un environnement animé inspiré de la glace et du froid.
+
+Le fond peut notamment utiliser :
+
+* particules bleues et cyan
+* petites particules ressemblant à des cristaux
+* effets de brume
+* halos lumineux
+* dégradés animés
+* formes abstraites inspirées de cristaux
+* effets de profondeur
+* mouvements très lents
+* effets lumineux subtils
+
+Le résultat doit donner une impression de profondeur et d'immersion.
+
+L'animation doit rester discrète afin de ne jamais gêner la lecture du contenu.
+
+Le contenu doit toujours rester au premier plan.
+
+Le fond peut légèrement varier selon les pages ou les sections, tout en conservant une identité visuelle cohérente.
+
+---
+
+# 5. Animations et interactions
+
+Ajouter des animations modernes et fluides.
+
+Par exemple :
+
+* apparition des sections au scroll
+* transitions entre les pages
+* animations des boutons
+* effets au survol
+* transitions des cartes
+* effets lumineux
+* micro-interactions
+* légers effets de parallaxe
+* animations de navigation
+
+Les animations doivent être fluides, rapides et cohérentes.
+
+Éviter les animations excessives ou qui donnent une impression de site surchargé.
+
+Respecter systématiquement :
+
+`prefers-reduced-motion`
+
+Lorsque cette préférence est activée, réduire fortement ou désactiver les animations décoratives.
+
+---
+
+# 6. Refonte complète de l'interface
+
+Refaire entièrement l'interface du portfolio.
+
+Repenser notamment :
+
+* navbar
+* hero
+* sections
+* cartes
+* boutons
+* liens
+* badges
+* formulaires
+* footer
+* navigation
+* pages secondaires
+* états hover
+* états focus
+* messages d'erreur
+* messages de succès
+
+Ne pas simplement appliquer un nouveau thème au design actuel.
+
+La structure des pages doit également être repensée afin d'obtenir une expérience utilisateur plus moderne.
+
+---
+
+# 7. Pages
+
+Analyser toutes les pages actuellement présentes.
+
+Pour chaque page :
+
+1. Identifier son objectif.
+2. Identifier son contenu.
+3. Identifier ses fonctionnalités.
+4. Identifier ses interactions.
+5. Repenser son architecture visuelle.
+6. Conserver les informations importantes.
+7. Améliorer l'expérience utilisateur.
+
+Toutes les pages doivent appartenir au même système de design.
+
+Le site doit donner l'impression d'être une seule expérience cohérente.
+
+---
+
+# 8. Fonctionnalités existantes
+
+Toutes les fonctionnalités actuellement présentes doivent être conservées.
+
+Ne supprimer aucune fonctionnalité simplement parce qu'elle n'est pas nécessaire au nouveau design.
+
+Si une fonctionnalité doit être modifiée pour des raisons techniques, de sécurité ou de compatibilité, conserver son objectif et proposer une alternative.
+
+La refonte UI/UX ne doit pas casser :
+
+* navigation
+* formulaires
+* animations existantes pertinentes
+* récupération de données
+* API
+* interactions
+* système de contact
+* fonctionnalités dynamiques
+* autres fonctionnalités actuellement présentes
+
+---
+
+# 9. Responsive design
+
+Le site doit être parfaitement responsive.
+
+Prévoir une expérience adaptée à :
+
+* smartphones
+* tablettes
+* ordinateurs portables
+* écrans desktop
+* écrans très larges
+
+Ne pas simplement réduire la version desktop.
+
+Les layouts doivent être réellement adaptés aux différentes tailles d'écran.
+
+La navigation mobile doit être pensée spécifiquement pour les appareils tactiles.
+
+---
+
+# 10. Accessibilité
+
+Le portfolio doit respecter de bonnes pratiques d'accessibilité.
+
+Utiliser notamment :
+
+* HTML sémantique
+* structure correcte des titres
+* navigation au clavier
+* focus visibles
+* labels correctement associés aux champs
+* textes alternatifs pour les images
+* contraste suffisant
+* boutons accessibles
+* liens clairement identifiables
+* éléments interactifs suffisamment grands
+* support de `prefers-reduced-motion`
+
+Les animations ne doivent jamais être nécessaires pour comprendre le contenu.
+
+---
+
+# 11. Sécurité
+
+Effectuer une vérification de sécurité pendant la refonte.
+
+Vérifier notamment :
+
+* formulaires
+* validation des données
+* API
+* requêtes
+* stockage local
+* variables d'environnement
+* dépendances
+* données utilisateur
+* XSS
+* CSRF lorsque pertinent
+* exposition de données sensibles
+
+Ne jamais placer de clé secrète ou de donnée sensible dans le frontend React.
+
+Les secrets doivent être conservés côté serveur ou dans des variables d'environnement adaptées lorsqu'elles sont réellement publiques/non sensibles.
+
+---
+
+# 12. RGPD et réglementation européenne
+
+Le portfolio doit être conçu en tenant compte des règles européennes applicables, notamment le RGPD.
+
+Adopter une approche Privacy by Design.
+
+Analyser :
+
+* données personnelles collectées
+* formulaire de contact
+* cookies
+* traceurs
+* analytics
+* services tiers
+* API externes
+* polices externes
+* vidéos externes
+* stockage local
+* données envoyées au serveur
+
+Éviter les services tiers non nécessaires.
+
+Lorsqu'un consentement est légalement requis, ne pas charger le service avant d'avoir obtenu le consentement approprié.
+
+Prévoir lorsque nécessaire :
+
+* bannière de consentement
+* gestion du consentement
+* possibilité de retirer son consentement
+* politique de confidentialité
+* mentions légales
+* informations sur les traitements
+* finalités
+* durée de conservation
+* destinataires
+* droits des utilisateurs
+
+Ne pas inventer mes informations personnelles ou juridiques.
+
+Utiliser des placeholders clairement identifiés lorsque je dois fournir moi-même une information.
+
+Ne pas affirmer que le site est juridiquement 100 % conforme sans vérification juridique.
+
+---
+
+# 13. Performances
+
+Le site doit rester performant malgré le fond animé et les effets visuels.
+
+Optimiser :
+
+* images
+* JavaScript
+* CSS
+* polices
+* animations
+* particules
+* ressources
+* bundle
+* lazy loading lorsque pertinent
+
+Éviter les bibliothèques inutiles.
+
+Le fond animé doit être optimisé afin de limiter l'utilisation du CPU et du GPU.
+
+Sur les appareils mobiles ou peu puissants, réduire automatiquement la complexité des animations lorsque cela est nécessaire.
+
+---
+
+# 14. SEO
+
+Améliorer ou conserver le référencement naturel.
+
+Prévoir :
+
+* titres HTML cohérents
+* meta description
+* Open Graph
+* structure HTML sémantique
+* URLs propres
+* attributs `alt`
+* favicon
+* sitemap lorsque pertinent
+* `robots.txt`
+* bonnes performances
+
+---
+
+# 15. Architecture du projet
+
+Créer une architecture React / TypeScript claire.
+
+Par exemple, organiser le projet autour de :
+
+* pages
+* composants
+* layouts
+* hooks
+* services
+* types
+* données
+* assets
+* styles
+
+L'organisation exacte peut être adaptée au projet existant.
+
+Éviter de créer une architecture inutilement complexe.
+
+Utiliser des composants réutilisables lorsqu'ils apportent une réelle valeur.
+
+Utiliser TypeScript de manière stricte afin d'éviter les `any` inutiles.
+
+---
+
+# 16. Système de design
+
+Créer un système de design cohérent.
+
+Centraliser autant que possible :
+
+* couleurs
+* gradients
+* typographie
+* espacements
+* border-radius
+* ombres
+* effets de blur
+* transitions
+* breakpoints
+* variables CSS
+
+Le site doit pouvoir être facilement maintenu et faire évoluer son identité visuelle.
+
+---
+
+# 17. Qualité du code
+
+Le code final doit être :
+
+* propre
+* lisible
+* maintenable
+* typé
+* modulaire
+* réutilisable
+* performant
+* sécurisé
+
+Éviter :
+
+* duplication de code
+* composants gigantesques
+* logique inutilement complexe
+* dépendances inutiles
+* `any` sans justification
+* données sensibles dans le frontend
+* hacks CSS difficiles à maintenir
+
+---
+
+# 18. Tests et vérifications
+
+Après la refonte, vérifier :
+
+## Fonctionnalités
+
+Toutes les fonctionnalités existantes doivent fonctionner.
+
+## Responsive
+
+Tester plusieurs tailles d'écran.
+
+## Accessibilité
+
+Vérifier :
+
+* navigation clavier
+* focus
+* contraste
+* structure HTML
+* formulaires
+* réduction des animations
+
+## Performance
+
+Vérifier que le fond animé et les animations n'entraînent pas de ralentissements importants.
+
+## Sécurité
+
+Vérifier les formulaires, API, dépendances et données sensibles.
+
+## Confidentialité
+
+Vérifier les cookies, traceurs, services tiers et données personnelles.
+
+---
+
+# 19. Méthode de travail
+
+Ne commence pas immédiatement à modifier le code.
+
+Commence par effectuer un audit du projet existant.
+
+### Étape 1 — Audit
+
+Analyser :
+
+* architecture
+* pages
+* composants
+* fonctionnalités
+* dépendances
+* API
+* sécurité
+* performances
+* accessibilité
+* confidentialité
+
+### Étape 2 — Conception
+
+Proposer :
+
+* nouvelle palette
+* typographie
+* système de design
+* structure des pages
+* navbar
+* hero
+* cartes
+* footer
+* fond animé
+* animations
+* responsive
+
+### Étape 3 — Implémentation
+
+Réaliser la refonte avec React et TypeScript.
+
+Conserver toutes les fonctionnalités existantes.
+
+### Étape 4 — Vérification
+
+Vérifier que :
+
+* le projet compile
+* TypeScript ne présente pas d'erreurs
+* les fonctionnalités fonctionnent
+* les pages fonctionnent
+* le responsive fonctionne
+* les animations fonctionnent
+* `prefers-reduced-motion` fonctionne
+* aucune donnée sensible n'est exposée
+* les services externes sont correctement gérés
+* les performances restent correctes
+
+Corriger les problèmes détectés avant de considérer la refonte comme terminée.
+
+---
+
+# 20. Résultat attendu
+
+Je veux obtenir un portfolio entièrement renouvelé avec :
+
+* React
+* TypeScript
+* une architecture moderne
+* une identité visuelle bleu/glace
+* un fond animé immersif
+* des animations modernes
+* une UI/UX entièrement repensée
+* un design responsive
+* une bonne accessibilité
+* de bonnes performances
+* une sécurité correcte
+* une prise en compte du RGPD et des règles européennes applicables
+* toutes les fonctionnalités actuelles conservées
+
+Le résultat final doit ressembler à une **véritable nouvelle version du portfolio**, et non à l'ancien site avec simplement une nouvelle palette de couleurs.
+
+L'objectif principal est de créer un portfolio personnel moderne, technologique, élégant et mémorable, tout en gardant une excellente lisibilité et une expérience utilisateur professionnelle.
