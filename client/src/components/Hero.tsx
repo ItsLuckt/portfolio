@@ -41,20 +41,28 @@ export default function Hero() {
           <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-cyan-400/15 blur-3xl" />
           <div className="absolute -bottom-24 -left-12 h-56 w-56 rounded-full bg-blue-500/15 blur-3xl" />
           <div className="relative flex h-full flex-col justify-between">
-            <div className="flex items-center justify-between text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground"><span className="flex items-center gap-2"><SiRoblox className="h-4 w-4 text-primary" /> Core profile</span><span>001 / 004</span></div>
-            <div className="relative flex flex-1 items-center justify-center py-8">
-              <div className="absolute h-64 w-64 rounded-full border border-primary/15" />
-              <div className="absolute h-48 w-48 rounded-full border border-primary/25 [transform:rotate(28deg)]" />
-              <div className="absolute h-32 w-32 rounded-full bg-primary/15 blur-2xl" />
-              <div className="relative flex h-28 w-28 items-center justify-center rounded-[2rem] border border-primary/50 bg-primary/15 text-5xl font-black text-primary shadow-[0_0_50px_rgba(34,211,238,0.25)]">R</div>
-              <span className="absolute left-1/2 top-5 -translate-x-1/2 rounded-full border border-primary/20 bg-background/70 px-3 py-1.5 font-mono text-[0.62rem] font-bold text-cyan-100/75">LUAU / GAMEPLAY</span>
-              <span className="absolute bottom-6 left-3 rounded-full border border-primary/20 bg-background/70 px-3 py-1.5 font-mono text-[0.62rem] font-bold text-cyan-100/75">SYSTEMS</span>
-              <span className="absolute bottom-10 right-0 rounded-full border border-primary/20 bg-background/70 px-3 py-1.5 font-mono text-[0.62rem] font-bold text-cyan-100/75">MULTIPLAYER</span>
+            <div className="flex items-center justify-between text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground"><span className="flex items-center gap-2"><SiRoblox className="h-4 w-4 text-primary" /> Roblox toolkit</span><span>001 / 004</span></div>
+            <div className="relative flex flex-1 flex-col justify-center py-8">
+              <div className="mb-7 flex items-end justify-between border-b border-primary/15 pb-5">
+                <div><span className="block font-mono text-[0.62rem] font-bold uppercase tracking-[0.2em] text-primary">Speciality</span><span className="mt-2 block text-3xl font-black tracking-tight">Game systems</span></div>
+                <span className="font-mono text-5xl font-black text-primary/80">04</span>
+              </div>
+              <div className="space-y-3">
+                {[
+                  ["Luau", "Scripting & architecture", "98%"],
+                  ["Gameplay", "Loops & interactions", "94%"],
+                  ["Multiplayer", "Scale & reliability", "90%"],
+                ].map(([label, detail, value]) => (
+                  <div key={label} className="rounded-2xl border border-primary/10 bg-primary/[0.04] p-3">
+                    <div className="flex items-center justify-between gap-4"><span className="font-bold">{label}</span><span className="font-mono text-[0.62rem] text-primary">{value}</span></div>
+                    <div className="mt-2 flex items-center gap-3"><div className="h-1 flex-1 overflow-hidden rounded-full bg-primary/10"><div className="h-full rounded-full bg-primary" style={{ width: value }} /></div><span className="text-[0.6rem] text-muted-foreground">{detail}</span></div>
+                  </div>
+                ))}
+              </div>
             </div>
-            <div className="grid grid-cols-3 gap-2 border-t border-primary/15 pt-5">
-              <div><SiLua className="mb-2 h-4 w-4 text-primary" /><span className="block text-[0.62rem] font-bold uppercase tracking-wider text-muted-foreground">Luau</span></div>
-              <div><Gamepad2 className="mb-2 h-4 w-4 text-primary" /><span className="block text-[0.62rem] font-bold uppercase tracking-wider text-muted-foreground">Gameplay</span></div>
-              <div><Cpu className="mb-2 h-4 w-4 text-primary" /><span className="block text-[0.62rem] font-bold uppercase tracking-wider text-muted-foreground">Systems</span></div>
+            <div className="flex items-center justify-between border-t border-primary/15 pt-5">
+              <span className="flex items-center gap-2 text-[0.62rem] font-bold uppercase tracking-wider text-muted-foreground"><Cpu className="h-4 w-4 text-primary" /> Building reliable worlds</span>
+              <SiLua className="h-5 w-5 text-primary" />
             </div>
           </div>
         </motion.div>
