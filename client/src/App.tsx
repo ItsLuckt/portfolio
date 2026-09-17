@@ -63,7 +63,7 @@ function App() {
           <AnimatedBackground />
           <div className="min-h-screen">
             <Sidebar />
-            <div id="main-scroll-area" className="relative min-h-screen overflow-x-hidden pb-16 pt-[76px]">
+            <div id="main-scroll-area" className="relative min-h-screen overflow-x-hidden pb-16 pt-16 lg:pl-[var(--sidebar-width,248px)] lg:pt-0">
               <Router />
             </div>
           </div>

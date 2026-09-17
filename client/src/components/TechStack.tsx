@@ -14,19 +14,17 @@ export default function TechStack() {
   ] as const;
 
   return (
-    <section className="mx-auto max-w-[1440px] px-5 py-16 sm:px-10 lg:px-16">
-      <header className="grid gap-8 border-b border-foreground/15 pb-12 md:grid-cols-[0.4fr_1fr] md:items-end">
-        <span className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.25em] text-primary"><TerminalSquare className="h-4 w-4" />04 / Stack</span>
-        <div><h1 className="text-4xl font-black uppercase leading-[0.9] tracking-[-0.06em] sm:text-7xl">{t("techstack.title")}</h1><p className="mt-6 max-w-xl text-base leading-7 text-muted-foreground">{t("techstack.desc")}</p></div>
-      </header>
-      <div className="mt-12 grid border-l border-t border-foreground/15 sm:grid-cols-2 lg:grid-cols-3">
-        {groups.map((group, index) => (
-          <motion.div key={group.title} initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: index * 0.06 }} className="border-b border-r border-foreground/15 p-6">
-            <span className="font-mono text-xs text-primary">0{index + 1}</span>
-            <h2 className="mt-6 text-xl font-black uppercase">{group.title}</h2>
-            <div className="mt-8 space-y-3">{group.skills.map(([name, Icon]) => <div key={name} className="flex items-center justify-between border-b border-foreground/10 pb-3 text-sm font-bold"><span>{name}</span><Icon className="h-5 w-5 text-primary" /></div>)}</div>
-          </motion.div>
-        ))}
+    <section className="relative py-8 md:py-14">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <header className="mb-12 max-w-3xl"><span className="ice-kicker mb-5"><TerminalSquare className="h-3.5 w-3.5" />04 / Stack</span><h1 className="mt-5 text-4xl font-black tracking-tight sm:text-6xl">{t("techstack.title")}</h1><p className="mt-6 text-lg leading-8 text-muted-foreground">{t("techstack.desc")}</p></header>
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {groups.map((group, index) => (
+            <motion.article key={group.title} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.06 }} className="rounded-3xl border border-primary/15 bg-slate-950/30 p-6 backdrop-blur-xl transition-colors hover:border-primary/35 hover:bg-primary/[0.05]">
+              <div className="flex items-center justify-between"><h2 className="text-xl font-bold">{group.title}</h2><span className="font-mono text-xs text-primary">0{index + 1}</span></div>
+              <div className="mt-7 space-y-2">{group.skills.map(([name, Icon]) => <div key={name} className="flex items-center justify-between rounded-2xl border border-transparent px-3 py-3 transition-colors hover:border-primary/15 hover:bg-primary/[0.06]"><span className="text-sm font-bold">{name}</span><Icon className="h-5 w-5 text-primary" /></div>)}</div>
+            </motion.article>
+          ))}
+        </div>
       </div>
     </section>
   );

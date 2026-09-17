@@ -38,18 +38,18 @@ export default function AnimatedBackground() {
     const render = () => {
       time += 1;
       context.clearRect(0, 0, width, height);
-      context.fillStyle = "#0e1014";
+      context.fillStyle = "#06121f";
       context.fillRect(0, 0, width, height);
 
       const spotlight = context.createRadialGradient(width * 0.72, height * 0.16, 0, width * 0.72, height * 0.16, width * 0.65);
-      spotlight.addColorStop(0, "rgba(198, 243, 107, 0.10)");
-      spotlight.addColorStop(0.38, "rgba(198, 243, 107, 0.025)");
-      spotlight.addColorStop(1, "rgba(198, 243, 107, 0)");
+      spotlight.addColorStop(0, "rgba(34, 211, 238, 0.14)");
+      spotlight.addColorStop(0.38, "rgba(34, 211, 238, 0.035)");
+      spotlight.addColorStop(1, "rgba(34, 211, 238, 0)");
       context.fillStyle = spotlight;
       context.fillRect(0, 0, width, height);
 
       // A restrained editorial baseline grid, not a decorative card background.
-      context.strokeStyle = "rgba(244, 241, 227, 0.045)";
+      context.strokeStyle = "rgba(147, 225, 255, 0.06)";
       context.lineWidth = 1;
       const grid = smallScreen ? 80 : 120;
       for (let x = grid; x < width; x += grid) {
@@ -74,7 +74,7 @@ export default function AnimatedBackground() {
         const y = dot.y * height;
         context.beginPath();
         context.arc(x, y, dot.radius, 0, Math.PI * 2);
-        context.fillStyle = index % 7 === 0 ? "rgba(198, 243, 107, 0.7)" : "rgba(244, 241, 227, 0.2)";
+        context.fillStyle = index % 7 === 0 ? "rgba(103, 232, 249, 0.75)" : "rgba(186, 230, 253, 0.22)";
         context.fill();
       });
 

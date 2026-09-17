@@ -13,10 +13,10 @@ const resources = {
         contact_me: "Me Contacter"
       },
       hero: {
-        badge: "Développeur FullStack, Mobile & Jeux",
+        badge: "Développeur Roblox & systèmes de gameplay",
         title_1: "Dév FullStack et d'applications mobiles",
         title_2: "et de jeux.",
-        description: "Je suis spécialisé dans le web et les bases de données. De la conception architecturale à l'implémentation d'interfaces modernes avec <1>React</1>, <2>Python</2> et <3>Node.js</3>.",
+        description: "Je suis principalement développeur Roblox. Je conçois des expériences multijoueurs, des systèmes de gameplay et des outils en <1>Luau</1>, avec une culture <2>web</2> et <3>backend</3> en support.",
         btn_projects: "Découvrir mes travaux",
         btn_github: "Profil GitHub",
         btn_roblox: "Profil Roblox"
@@ -238,10 +238,10 @@ const resources = {
         contact_me: "Contact Me"
       },
       hero: {
-        badge: "FullStack, Mobile & Game Developer",
+        badge: "Roblox developer & gameplay systems",
         title_1: "FullStack and mobile app dev",
         title_2: "and games.",
-        description: "I specialize in web and databases. From architectural design to the implementation of modern interfaces with <1>React</1>, <2>Python</2> and <3>Node.js</3>.",
+        description: "I am primarily a Roblox developer. I build multiplayer experiences, gameplay systems and tools in <1>Luau</1>, with <2>web</2> and <3>backend</3> skills supporting the work.",
         btn_projects: "Discover my work",
         btn_github: "GitHub Profile",
         btn_roblox: "Roblox Profile"
@@ -463,10 +463,10 @@ const resources = {
         contact_me: "Kontaktieren Sie mich"
       },
       hero: {
-        badge: "FullStack, Mobile & Spieleentwickler",
+        badge: "Roblox-Entwickler & Gameplay-Systeme",
         title_1: "FullStack und Mobile App Entw.",
         title_2: "und Spiele.",
-        description: "Ich bin auf Web und Datenbanken spezialisiert. Von der architektonischen Gestaltung bis zur Implementierung moderner Schnittstellen mit <1>React</1>, <2>Python</2> und <3>Node.js</3>.",
+        description: "Ich bin hauptsächlich Roblox-Entwickler. Ich entwickle Multiplayer-Erlebnisse, Gameplay-Systeme und Tools mit <1>Luau</1>, unterstützt durch <2>Web</2>- und <3>Backend</3>-Kenntnisse.",
         btn_projects: "Meine Arbeit entdecken",
         btn_github: "GitHub Profil",
         btn_roblox: "Roblox Profil"
