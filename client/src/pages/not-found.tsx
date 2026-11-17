@@ -1,21 +1,20 @@
-import { AlertCircle, ArrowLeft } from "lucide-react";
+import { ArrowLeft, Compass } from "lucide-react";
 import { Link } from "wouter";
-import { Button } from "@/components/ui/button";
+import { useTranslation } from "react-i18next";
 
 export default function NotFound() {
+  const { t } = useTranslation();
   return (
-    <div className="flex min-h-screen w-full items-center justify-center px-5 text-foreground">
-      <div className="w-full max-w-lg rounded-3xl border border-primary/20 bg-slate-950/30 p-8 text-center shadow-2xl backdrop-blur-xl sm:p-12">
-        <AlertCircle className="mx-auto h-12 w-12 text-primary" />
-        <p className="mt-6 font-mono text-xs font-bold uppercase tracking-[0.25em] text-primary">Signal not found · 404</p>
-        <h1 className="mt-4 text-4xl font-black tracking-tight">Cette page n’existe pas.</h1>
-        <p className="mt-4 leading-7 text-muted-foreground">Le lien demandé ne correspond à aucune destination connue.</p>
-        <Link href="/">
-          <Button className="mt-8 rounded-xl bg-primary text-primary-foreground">
-            <ArrowLeft className="mr-2 h-4 w-4" /> Retour à l’accueil
-          </Button>
+    <main className="flex min-h-[75dvh] w-full items-center justify-center px-5 py-16 text-foreground">
+      <section className="w-full max-w-xl border-y border-border py-10 sm:py-14">
+        <Compass className="h-6 w-6 text-primary" aria-hidden="true" />
+        <p className="mt-6 font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">404 · {t("not_found.eyebrow")}</p>
+        <h1 className="mt-4 text-5xl leading-[.98] sm:text-7xl">{t("not_found.title")}</h1>
+        <p className="mt-5 max-w-md leading-7 text-muted-foreground">{t("not_found.description")}</p>
+        <Link href="/" className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/85">
+          <ArrowLeft className="h-4 w-4" />{t("not_found.home")}
         </Link>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }

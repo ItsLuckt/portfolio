@@ -2,9 +2,11 @@ import { Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/hooks/use-theme";
 import { motion } from "framer-motion";
+import { useTranslation } from "react-i18next";
 
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
+  const { t } = useTranslation();
   
   // Use resolved theme to know what's actually being displayed
   const resolvedTheme = theme === "system" 
@@ -22,7 +24,9 @@ export function ThemeToggle() {
       variant="ghost" 
       size="icon" 
       onClick={toggleTheme} 
-      className="rounded-full bg-secondary/50 hover:bg-secondary border border-border w-10 h-10 overflow-hidden relative"
+      aria-label={isDark ? t("nav.use_light") : t("nav.use_dark")}
+      title={isDark ? t("nav.use_light") : t("nav.use_dark")}
+      className="relative h-9 w-9 overflow-hidden rounded-lg border border-border bg-secondary/50 hover:bg-secondary"
     >
       <motion.div
         initial={false}

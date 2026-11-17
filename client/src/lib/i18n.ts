@@ -5,17 +5,38 @@ const resources = {
   fr: {
     translation: {
       nav: {
+        home: "Accueil",
         expertise: "Expertise",
         experience: "Parcours",
         stack: "Stack",
         projects: "Réalisations",
         contact: "Contact",
-        contact_me: "Me Contacter"
+        contact_me: "Me contacter",
+        choose_language: "Choisir la langue",
+        main: "Navigation principale",
+        mobile: "Navigation mobile",
+        collapse: "Réduire la barre latérale",
+        expand: "Développer la barre latérale",
+        theme: "Thème",
+        use_light: "Passer au thème clair",
+        use_dark: "Passer au thème sombre",
+        open_menu: "Ouvrir le menu",
+        close_menu: "Fermer le menu"
       },
       hero: {
         badge: "Développeur Roblox & systèmes de gameplay",
-        title_1: "Dév FullStack et d'applications mobiles",
-        title_2: "et de jeux.",
+        title_1: "Développeur Roblox",
+        title_2: "Je crée des expériences multijoueurs et les systèmes qui les font vivre.",
+        focus: "Luau & gameplay",
+        focus_aria: "Domaines de spécialité",
+        focus_label: "Au cœur du travail",
+        focus_roblox: "Développement Roblox",
+        focus_roblox_detail: "Expériences multijoueurs et outils conçus dans Roblox Studio.",
+        focus_gameplay: "Systèmes de gameplay",
+        focus_gameplay_detail: "Mécaniques, progression et interactions écrites en Luau.",
+        focus_support: "Web & backend",
+        focus_support_detail: "Des compétences complémentaires pour les outils et services autour du jeu.",
+        footer_note: "Projets, gameplay et systèmes construits avec soin.",
         description: "Je suis principalement développeur Roblox. Je conçois des expériences multijoueurs, des systèmes de gameplay et des outils en <1>Luau</1>, avec une culture <2>web</2> et <3>backend</3> en support.",
         btn_projects: "Découvrir mes travaux",
         btn_github: "Profil GitHub",
@@ -23,27 +44,27 @@ const resources = {
       },
       services: {
         badge: "Domaines d'Expertise",
-        title: "Des solutions techniques adaptées à vos défis complexes.",
-        desc: "Mon approche combine rigueur architecturale et maîtrise des technologies modernes pour délivrer des logiciels performants, sécurisés et évolutifs.",
+        title: "Du gameplay Roblox aux outils qui l’entourent.",
+        desc: "Je travaille d’abord sur Roblox : systèmes de gameplay, expériences multijoueurs et outils en Luau. Le web et le backend viennent en soutien lorsque le projet en a besoin.",
         items: [
           {
-            title: "Ingénierie Logicielle",
-            desc: "Architecture et développement d'applications robustes, de l'API backend à l'interface utilisateur frontend.",
+            title: "Développement web",
+            desc: "Interfaces et applications web claires, pensées pour être utiles et faciles à maintenir.",
             tech: "React, Node.js, TypeScript"
           },
           {
-            title: "Automatisation & Backend",
-            desc: "Conception de systèmes backend scalables, scripts d'automatisation et traitement de données complexes.",
+            title: "Backend & automatisation",
+            desc: "Services, API et scripts pour faire fonctionner les outils et les données d’un projet.",
             tech: "Python, MySQL, API REST"
           },
           {
             title: "Développement Roblox",
-            desc: "Création d'expériences interactives performantes sur Roblox avec des mécaniques de jeu avancées.",
+            desc: "Expériences multijoueurs et systèmes de jeu construits avec Roblox Studio et Luau.",
             tech: "Luau, Roblox Studio"
           },
           {
             title: "Architecture Système",
-            desc: "Modélisation de bases de données et conception d'architectures logicielles maintenables et évolutives.",
+            desc: "Organisation des données et des composants pour garder les projets compréhensibles dans le temps.",
             tech: "System Design, CI/CD"
           }
         ]
@@ -51,7 +72,7 @@ const resources = {
       experience: {
         badge: "Expérience",
         title: "Mon parcours professionnel.",
-        desc: "Une évolution guidée par la passion de la résolution de problèmes et la création d'expériences numériques de qualité.",
+        desc: "Quelques étapes et projets qui m’ont amené à me concentrer sur le développement Roblox et les systèmes de jeu.",
         items: [
           {
             year: "2025 - Présent",
@@ -76,7 +97,7 @@ const resources = {
       techstack: {
         badge: "Stack Technique",
         title: "Les technologies que j'utilise au quotidien.",
-        desc: "Une sélection d'outils et de langages maîtrisés pour concevoir, développer et déployer des applications complètes.",
+        desc: "Roblox et Luau sont au centre de mon travail. J’utilise aussi ces outils web et backend selon les besoins des projets.",
         categories: [
           {
             title: "Backend & Data",
@@ -122,7 +143,7 @@ const resources = {
       projects: {
         badge: "Réalisations",
         title: "Projets sélectionnés.",
-        desc: "Aperçu de mes travaux récents, démontrant ma capacité à concevoir et livrer des solutions logicielles de bout en bout.",
+        desc: "Quelques projets Roblox et web, avec un aperçu des systèmes et des outils auxquels j’ai contribué.",
         btn_visit: "Visiter le projet",
         btn_code: "Code source"
       },
@@ -171,13 +192,19 @@ const resources = {
         view_project: "Voir le projet",
         view_code: "Voir le code"
       },
+      not_found: {
+        eyebrow: "Page introuvable",
+        title: "Cette page n’existe pas.",
+        description: "Le lien ne mène à aucune page de ce portfolio. Vous pouvez revenir à l’accueil.",
+        home: "Retour à l’accueil"
+      },
       contact: {
         badge: "Contact",
-        title: "Démarrons un projet ensemble.",
-        desc: "Que ce soit pour une opportunité de collaboration, une question technique ou simplement pour échanger, n'hésitez pas à me contacter.",
+        title: "Parlons d’un projet.",
+        desc: "Une question sur mon travail, une idée de jeu ou un projet web ? Écrivez-moi, je serai heureux d’en discuter.",
         location: "Localisation",
         city: "Lille, France",
-        status: "Disponible pour de nouveaux défis",
+        form_note: "Un peu de contexte m’aide à comprendre votre demande. Les champs marqués sont nécessaires.",
         form: {
           name: "Nom complet",
           name_placeholder: "Votre nom",
@@ -230,17 +257,38 @@ const resources = {
   en: {
     translation: {
       nav: {
+        home: "Home",
         expertise: "Expertise",
         experience: "Experience",
         stack: "Stack",
         projects: "Projects",
         contact: "Contact",
-        contact_me: "Contact Me"
+        contact_me: "Get in touch",
+        choose_language: "Choose language",
+        main: "Main navigation",
+        mobile: "Mobile navigation",
+        collapse: "Collapse sidebar",
+        expand: "Expand sidebar",
+        theme: "Theme",
+        use_light: "Use light appearance",
+        use_dark: "Use dark appearance",
+        open_menu: "Open menu",
+        close_menu: "Close menu"
       },
       hero: {
         badge: "Roblox developer & gameplay systems",
-        title_1: "FullStack and mobile app dev",
-        title_2: "and games.",
+        title_1: "Roblox developer",
+        title_2: "I build multiplayer experiences and the systems behind them.",
+        focus: "Luau & gameplay",
+        focus_aria: "Areas of focus",
+        focus_label: "The work, at its core",
+        focus_roblox: "Roblox development",
+        focus_roblox_detail: "Multiplayer experiences and tools built in Roblox Studio.",
+        focus_gameplay: "Gameplay systems",
+        focus_gameplay_detail: "Mechanics, progression and interactions written in Luau.",
+        focus_support: "Web & backend",
+        focus_support_detail: "Supporting skills for the tools and services around a game.",
+        footer_note: "Projects, gameplay and systems built with care.",
         description: "I am primarily a Roblox developer. I build multiplayer experiences, gameplay systems and tools in <1>Luau</1>, with <2>web</2> and <3>backend</3> skills supporting the work.",
         btn_projects: "Discover my work",
         btn_github: "GitHub Profile",
@@ -248,27 +296,27 @@ const resources = {
       },
       services: {
         badge: "Areas of Expertise",
-        title: "Technical solutions tailored to your complex challenges.",
-        desc: "My approach combines architectural rigor and mastery of modern technologies to deliver high-performance, secure, and scalable software.",
+        title: "Roblox gameplay, and the systems around it.",
+        desc: "Roblox is my main focus: gameplay systems, multiplayer experiences and tools in Luau. Web and backend work support that core.",
         items: [
           {
-            title: "Software Engineering",
-            desc: "Architecture and development of robust applications, from backend APIs to frontend user interfaces.",
+            title: "Web development",
+            desc: "Clear web interfaces and applications, built to be useful and straightforward to maintain.",
             tech: "React, Node.js, TypeScript"
           },
           {
-            title: "Automation & Backend",
-            desc: "Design of scalable backend systems, automation scripts, and complex data processing.",
+            title: "Backend & automation",
+            desc: "Services, APIs and scripts that support a project's tools and data.",
             tech: "Python, MySQL, REST API"
           },
           {
             title: "Roblox Development",
-            desc: "Creation of high-performance interactive experiences on Roblox with advanced game mechanics.",
+            desc: "Multiplayer experiences and gameplay systems built with Roblox Studio and Luau.",
             tech: "Luau, Roblox Studio"
           },
           {
             title: "System Architecture",
-            desc: "Database modeling and design of maintainable and scalable software architectures.",
+            desc: "Organizing data and components so a project stays understandable over time.",
             tech: "System Design, CI/CD"
           }
         ]
@@ -276,7 +324,7 @@ const resources = {
       experience: {
         badge: "Experience",
         title: "My professional journey.",
-        desc: "An evolution guided by a passion for problem-solving and creating high-quality digital experiences.",
+        desc: "A few projects and milestones that led me to focus on Roblox development and gameplay systems.",
         items: [
           {
             year: "2025 - Present",
@@ -301,7 +349,7 @@ const resources = {
       techstack: {
         badge: "Technical Stack",
         title: "The technologies I use daily.",
-        desc: "A selection of tools and languages mastered to design, develop, and deploy complete applications.",
+        desc: "Roblox and Luau are at the center of my work. I also use these web and backend tools when a project calls for them.",
         categories: [
           {
             title: "Backend & Data",
@@ -347,7 +395,7 @@ const resources = {
       projects: {
         badge: "Portfolio",
         title: "Selected projects.",
-        desc: "Overview of my recent work, demonstrating my ability to design and deliver end-to-end software solutions.",
+        desc: "A few Roblox and web projects, with a closer look at the systems and tools I contributed to.",
         btn_visit: "Visit project",
         btn_code: "Source code"
       },
@@ -396,13 +444,19 @@ const resources = {
         view_project: "View project",
         view_code: "View code"
       },
+      not_found: {
+        eyebrow: "Page not found",
+        title: "This page isn’t here.",
+        description: "That link doesn’t lead to a page in this portfolio. You can head back to the home page.",
+        home: "Back home"
+      },
       contact: {
         badge: "Contact",
-        title: "Let's start a project together.",
-        desc: "Whether it's for a collaboration opportunity, a technical question, or just to chat, feel free to contact me.",
+        title: "Let’s talk about a project.",
+        desc: "A question about my work, a game idea, or a web project? Send me a note and we can talk it through.",
         location: "Location",
         city: "Lille, France",
-        status: "Available for new challenges",
+        form_note: "A little context helps me understand your message. Fields marked as required need to be filled in.",
         form: {
           name: "Full Name",
           name_placeholder: "Your name",
@@ -455,17 +509,38 @@ const resources = {
   de: {
     translation: {
       nav: {
+        home: "Start",
         expertise: "Fachwissen",
         experience: "Erfahrung",
         stack: "Technologien",
         projects: "Projekte",
         contact: "Kontakt",
-        contact_me: "Kontaktieren Sie mich"
+        contact_me: "Kontakt aufnehmen",
+        choose_language: "Sprache wählen",
+        main: "Hauptnavigation",
+        mobile: "Mobile Navigation",
+        collapse: "Seitenleiste einklappen",
+        expand: "Seitenleiste ausklappen",
+        theme: "Darstellung",
+        use_light: "Helles Erscheinungsbild",
+        use_dark: "Dunkles Erscheinungsbild",
+        open_menu: "Menü öffnen",
+        close_menu: "Menü schließen"
       },
       hero: {
         badge: "Roblox-Entwickler & Gameplay-Systeme",
-        title_1: "FullStack und Mobile App Entw.",
-        title_2: "und Spiele.",
+        title_1: "Roblox-Entwickler",
+        title_2: "Ich entwickle Multiplayer-Erlebnisse und die Spielsysteme dahinter.",
+        focus: "Luau & Gameplay",
+        focus_aria: "Schwerpunkte",
+        focus_label: "Im Mittelpunkt",
+        focus_roblox: "Roblox-Entwicklung",
+        focus_roblox_detail: "Multiplayer-Erlebnisse und Tools, entwickelt in Roblox Studio.",
+        focus_gameplay: "Gameplay-Systeme",
+        focus_gameplay_detail: "Mechaniken, Fortschritt und Interaktionen in Luau.",
+        focus_support: "Web & Backend",
+        focus_support_detail: "Ergänzende Kenntnisse für Tools und Dienste rund ums Spiel.",
+        footer_note: "Projekte, Gameplay und Systeme mit Sorgfalt entwickelt.",
         description: "Ich bin hauptsächlich Roblox-Entwickler. Ich entwickle Multiplayer-Erlebnisse, Gameplay-Systeme und Tools mit <1>Luau</1>, unterstützt durch <2>Web</2>- und <3>Backend</3>-Kenntnisse.",
         btn_projects: "Meine Arbeit entdecken",
         btn_github: "GitHub Profil",
@@ -473,27 +548,27 @@ const resources = {
       },
       services: {
         badge: "Fachgebiete",
-        title: "Technische Lösungen für Ihre komplexen Herausforderungen.",
-        desc: "Mein Ansatz kombiniert architektonische Genauigkeit und Beherrschung moderner Technologien, um leistungsstarke, sichere und skalierbare Software zu liefern.",
+        title: "Roblox-Gameplay und die Systeme dahinter.",
+        desc: "Roblox steht im Mittelpunkt: Gameplay-Systeme, Multiplayer-Erlebnisse und Tools in Luau. Web und Backend ergänzen diese Arbeit.",
         items: [
           {
-            title: "Softwareentwicklung",
-            desc: "Architektur und Entwicklung robuster Anwendungen, von Backend-APIs bis zu Frontend-Benutzeroberflächen.",
+            title: "Webentwicklung",
+            desc: "Klare Weboberflächen und Anwendungen, die nützlich und gut wartbar sind.",
             tech: "React, Node.js, TypeScript"
           },
           {
-            title: "Automatisierung & Backend",
-            desc: "Entwurf skalierbarer Backend-Systeme, Automatisierungsskripte und komplexe Datenverarbeitung.",
+            title: "Backend & Automatisierung",
+            desc: "Dienste, APIs und Skripte für die Tools und Daten eines Projekts.",
             tech: "Python, MySQL, REST API"
           },
           {
             title: "Roblox Entwicklung",
-            desc: "Erstellung leistungsstarker interaktiver Erlebnisse auf Roblox mit fortschrittlichen Spielmechaniken.",
+            desc: "Multiplayer-Erlebnisse und Gameplay-Systeme mit Roblox Studio und Luau.",
             tech: "Luau, Roblox Studio"
           },
           {
             title: "Systemarchitektur",
-            desc: "Datenbankmodellierung und Entwurf wartbarer und skalierbarer Softwarearchitekturen.",
+            desc: "Daten und Komponenten so organisieren, dass ein Projekt verständlich bleibt.",
             tech: "System Design, CI/CD"
           }
         ]
@@ -501,7 +576,7 @@ const resources = {
       experience: {
         badge: "Erfahrung",
         title: "Mein beruflicher Werdegang.",
-        desc: "Eine Entwicklung, die von der Leidenschaft für Problemlösungen und die Schaffung hochwertiger digitaler Erlebnisse geleitet wird.",
+        desc: "Einige Projekte und Stationen, die mich zum Schwerpunkt Roblox-Entwicklung und Gameplay-Systeme geführt haben.",
         items: [
           {
             year: "2025 - Heute",
@@ -526,7 +601,7 @@ const resources = {
       techstack: {
         badge: "Technologie-Stack",
         title: "Die Technologien, die ich täglich nutze.",
-        desc: "Eine Auswahl von Werkzeugen und Sprachen, die ich beherrsche, um vollständige Anwendungen zu entwerfen, zu entwickeln und bereitzustellen.",
+        desc: "Roblox und Luau stehen im Mittelpunkt meiner Arbeit. Je nach Projekt ergänzen Web- und Backend-Technologien das Ganze.",
         categories: [
           {
             title: "Backend & Daten",
@@ -572,7 +647,7 @@ const resources = {
       projects: {
         badge: "Portfolio",
         title: "Ausgewählte Projekte.",
-        desc: "Ein Überblick über meine jüngsten Arbeiten, der meine Fähigkeit zeigt, Softwarelösungen durchgängig zu entwerfen und bereitzustellen.",
+        desc: "Einige Roblox- und Webprojekte mit Einblicken in die Systeme und Tools, an denen ich mitgearbeitet habe.",
         btn_visit: "Projekt besuchen",
         btn_code: "Quellcode"
       },
@@ -621,13 +696,19 @@ const resources = {
         view_project: "Projekt ansehen",
         view_code: "Code ansehen"
       },
+      not_found: {
+        eyebrow: "Seite nicht gefunden",
+        title: "Diese Seite gibt es nicht.",
+        description: "Dieser Link führt zu keiner Seite in diesem Portfolio. Kehren Sie zur Startseite zurück.",
+        home: "Zur Startseite"
+      },
       contact: {
         badge: "Kontakt",
-        title: "Lassen Sie uns ein Projekt starten.",
-        desc: "Ob für eine Zusammenarbeit, eine technische Frage oder einfach zum Plaudern, kontaktieren Sie mich gerne.",
+        title: "Sprechen wir über ein Projekt.",
+        desc: "Eine Frage zu meiner Arbeit, eine Spielidee oder ein Webprojekt? Schreib mir gern, dann können wir darüber sprechen.",
         location: "Standort",
         city: "Lille, Frankreich",
-        status: "Verfügbar für neue Herausforderungen",
+        form_note: "Ein wenig Kontext hilft mir, Ihre Nachricht einzuordnen. Pflichtfelder müssen ausgefüllt werden.",
         form: {
           name: "Vollständiger Name",
           name_placeholder: "Ihr Name",

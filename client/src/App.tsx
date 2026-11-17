@@ -8,6 +8,7 @@ import AnimatedBackground from "@/components/AnimatedBackground";
 import CookieBanner from "@/components/CookieBanner";
 import Sidebar from "@/components/layout/Sidebar";
 import { useEffect } from "react";
+import { MotionConfig } from "framer-motion";
 
 import Home from "@/pages/Home";
 import ServicesPage from "@/pages/ServicesPage";
@@ -60,15 +61,17 @@ function App() {
     <ThemeProvider defaultTheme="dark" storageKey="portfolio-theme">
       <QueryClientProvider client={queryClient}>
         <TooltipProvider>
-          <AnimatedBackground />
-          <div className="min-h-screen">
-            <Sidebar />
-            <div id="main-scroll-area" className="relative min-h-screen overflow-x-hidden pb-16 pt-16 lg:pl-[var(--sidebar-width,248px)] lg:pt-0">
-              <Router />
+          <MotionConfig reducedMotion="user">
+            <AnimatedBackground />
+            <div className="relative min-h-[100dvh]">
+              <Sidebar />
+              <div id="main-scroll-area" className="relative min-h-[100dvh] overflow-x-hidden pb-16 pt-16 lg:pl-[var(--sidebar-width,248px)] lg:pt-0">
+                <Router />
+              </div>
             </div>
-          </div>
-          <Toaster />
-          <CookieBanner />
+            <Toaster />
+            <CookieBanner />
+          </MotionConfig>
         </TooltipProvider>
       </QueryClientProvider>
     </ThemeProvider>

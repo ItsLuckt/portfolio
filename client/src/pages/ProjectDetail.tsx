@@ -1,10 +1,8 @@
 import { useEffect } from "react";
 import { useRoute, Link } from "wouter";
 import { motion } from "framer-motion";
-import { ArrowLeft, ExternalLink, Play, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, ExternalLink, Play, CheckCircle2 } from "lucide-react";
 import { SiGithub } from "react-icons/si";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { projects } from "@/data/projects";
 import NotFound from "@/pages/not-found";
 import { useTranslation } from "react-i18next";
@@ -12,111 +10,74 @@ import { useTranslation } from "react-i18next";
 export default function ProjectDetail() {
   const [match, params] = useRoute("/project/:slug");
   const { t } = useTranslation();
-  
-  // Scroll to top on mount
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [params?.slug]);
 
   if (!match || !params) return <NotFound />;
-
-  const project = projects.find(p => p.slug === params.slug);
-
+  const project = projects.find((item) => item.slug === params.slug);
   if (!project) return <NotFound />;
 
-  // Get translated content or fallback to original
   const title = t(`projects_data.${project.slug}.title`, { defaultValue: project.title });
   const category = t(`projects_data.${project.slug}.category`, { defaultValue: project.category });
   const longDescription = t(`projects_data.${project.slug}.longDescription`, { defaultValue: project.longDescription });
-  
-  // Need to get features array - react-i18next allows accessing array elements directly or getting the whole array with returnObjects: true
   const features = t(`projects_data.${project.slug}.features`, { returnObjects: true, defaultValue: project.features }) as string[];
 
   return (
-    <div className="min-h-screen px-5 pb-20 pt-12 text-foreground sm:px-8">
-      {/* Background decoration */}
-      <div className={`absolute top-0 left-0 right-0 h-[50vh] bg-gradient-to-b ${project.color} opacity-10 -z-10 blur-3xl`} />
-
+    <main className="min-h-screen px-5 pb-20 pt-8 text-foreground sm:px-8 sm:pt-12">
       <div className="mx-auto max-w-5xl">
-        <Link href="/projects">
-          <Button variant="ghost" className="mb-8 pl-0 text-muted-foreground hover:pl-2 hover:text-primary transition-all group">
-            <ArrowLeft className="mr-2 h-4 w-4 group-hover:-translate-x-1 transition-transform" /> {t('project_detail.back')}
-          </Button>
+        <Link href="/projects" className="mb-8 inline-flex min-h-10 items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
+          <ArrowLeft className="h-4 w-4" />{t("project_detail.back")}
         </Link>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <div className="mb-6 flex flex-wrap gap-2">
-            <Badge variant="outline" className="border-primary/30 px-3 py-1 text-sm text-primary">
-              {category}
-            </Badge>
-            {project.tags.map((tag: string) => (
-              <Badge key={tag} variant="secondary" className="border border-primary/15 bg-primary/5">
-                {tag}
-              </Badge>
-            ))}
-          </div>
-
-          <h1 className="mb-6 text-4xl font-black leading-tight tracking-tight sm:text-6xl">
-            {title}
-          </h1>
-
-          <p className="mb-12 max-w-4xl text-xl leading-relaxed text-muted-foreground">
-            {longDescription}
-          </p>
-
-          <div className="grid md:grid-cols-3 gap-8 mb-16">
-            <div className="md:col-span-2 space-y-8">
-              <div className="border-y border-foreground/15 py-8">
-                <h2 className="text-2xl font-bold mb-6 flex items-center">
-                  <CheckCircle2 className="mr-3 text-primary" />
-                  {t('project_detail.features')}
-                </h2>
-                <ul className="space-y-4">
-                  {features && features.map((feature: string, index: number) => (
-                    <li key={index} className="flex items-start gap-3 text-muted-foreground">
-                      <div className="mt-2 w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+        <motion.article initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>
+          {project.images?.length ? (
+            <div className="mb-9 aspect-[16/8] overflow-hidden rounded-xl border border-border bg-secondary/50">
+              <img src={project.images[0]} alt={title} className="h-full w-full object-cover" />
             </div>
+          ) : null}
 
-            <div className="space-y-6">
-              <div className="sticky top-8 border-t-2 border-primary p-6">
-                <h3 className="font-bold text-lg mb-4">{t('project_detail.links')}</h3>
-                <div className="space-y-3">
-                  <Button 
-                    className="w-full" 
-                    size="lg"
-                    onClick={() => window.open(project.links.demo, "_blank")}
-                    disabled={project.links.demo === "#"}
-                  >
-                    {project.category.includes("Roblox") ? <Play className="mr-2 h-4 w-4" /> : <ExternalLink className="mr-2 h-4 w-4" />}
-                    {t('project_detail.view_project')}
-                  </Button>
-                  
-                  {project.links.github && (
-                    <Button 
-                      variant="outline" 
-                      className="w-full border-white/10 hover:bg-white/5" 
-                      size="lg"
-                      onClick={() => window.open(project.links.github, "_blank")}
-                    >
-                      <SiGithub className="mr-2 h-4 w-4" />
-                      {t('project_detail.view_code')}
-                    </Button>
-                  )}
-                </div>
-              </div>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <span className="site-kicker">{category}</span>
+            <div className="flex flex-wrap gap-x-3 gap-y-1">
+              {project.tags.map((tag) => <span key={tag} className="font-mono text-[0.68rem] text-muted-foreground">{tag}</span>)}
             </div>
           </div>
-        </motion.div>
+          <h1 className="mt-5 text-5xl leading-[.96] sm:text-7xl">{title}</h1>
+          <p className="mt-6 max-w-4xl text-lg leading-8 text-muted-foreground sm:text-xl">{longDescription}</p>
+
+          <div className="mt-12 grid gap-10 border-t border-border pt-8 md:grid-cols-[1fr_260px]">
+            <section>
+              <h2 className="flex items-center gap-3 text-3xl">{t("project_detail.features")}<CheckCircle2 className="h-5 w-5 text-primary" /></h2>
+              <ul className="mt-6 divide-y divide-border/75">
+                {features?.map((feature, index) => (
+                  <li key={`${index}-${feature}`} className="flex gap-4 py-4 text-sm leading-7 text-muted-foreground sm:text-base">
+                    <span className="mt-1 font-mono text-xs text-primary">0{index + 1}</span>{feature}
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <aside className="h-fit border-t border-border pt-5 md:sticky md:top-8">
+              <h2 className="text-xl">{t("project_detail.links")}</h2>
+              <div className="mt-5 space-y-2">
+                {project.links.demo && project.links.demo !== "#" && (
+                  <a href={project.links.demo} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/85">
+                    {project.category.includes("Roblox") ? <Play className="h-4 w-4" /> : <ExternalLink className="h-4 w-4" />}
+                    {t("project_detail.view_project")}<ArrowUpRight className="ml-auto h-4 w-4" />
+                  </a>
+                )}
+                {project.links.github && project.links.github !== "#" && (
+                  <a href={project.links.github} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center justify-center gap-2 rounded-lg border border-border px-4 text-sm font-semibold text-foreground transition-colors hover:bg-secondary">
+                    <SiGithub className="h-4 w-4" />{t("project_detail.view_code")}<ArrowUpRight className="ml-auto h-4 w-4" />
+                  </a>
+                )}
+              </div>
+            </aside>
+          </div>
+        </motion.article>
       </div>
-    </div>
+    </main>
   );
 }
