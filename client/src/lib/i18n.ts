@@ -127,7 +127,9 @@ const resources = {
           {
             title: "Outils",
             skills: [
-              { name: "Git", desc: "Versionning, collaboration efficace et gestion de code source." }
+              { name: "Git", desc: "Versionning, collaboration efficace et gestion de code source." },
+              { name: "VS Code", desc: "Éditeur de code principal, pour le web comme pour le Luau." },
+              { name: "Rojo", desc: "Synchronisation des scripts Luau entre VS Code et Roblox Studio." }
             ]
           },
           {
@@ -380,7 +382,9 @@ const resources = {
           {
             title: "Tools",
             skills: [
-              { name: "Git", desc: "Versioning, effective collaboration, and source code management." }
+              { name: "Git", desc: "Versioning, effective collaboration, and source code management." },
+              { name: "VS Code", desc: "Main code editor, for web work as well as Luau." },
+              { name: "Rojo", desc: "Syncing Luau scripts between VS Code and Roblox Studio." }
             ]
           },
           {
@@ -633,7 +637,9 @@ const resources = {
           {
             title: "Werkzeuge",
             skills: [
-              { name: "Git", desc: "Versionierung, effektive Zusammenarbeit und Quellcodeverwaltung." }
+              { name: "Git", desc: "Versionierung, effektive Zusammenarbeit und Quellcodeverwaltung." },
+              { name: "VS Code", desc: "Hauptcode-Editor, für Web wie für Luau." },
+              { name: "Rojo", desc: "Synchronisierung von Luau-Skripten zwischen VS Code und Roblox Studio." }
             ]
           },
           {

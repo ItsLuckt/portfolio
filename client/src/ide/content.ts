@@ -1,11 +1,8 @@
 import type { TFunction } from "i18next";
 import { projects, type Project } from "@/data/projects";
-import projectsSource from "@/data/projects.ts?raw";
-import packageSource from "../../../package.json?raw";
 import { CATEGORY_ORDER, CONTACT, LANGUAGES_CATEGORY, projectsUsingSkill, skillByExtensionId } from "./catalog";
 import type { FileNode } from "./fs";
 
-export { packageSource, projectsSource };
 
 export interface ExperienceItem {
   year: string;
@@ -131,10 +128,6 @@ export function getFileLines(file: FileNode, t: TFunction): string[] {
       ];
     case "legal":
       return [`# ${t("legal.title")}`, ...getLegal(t).flatMap((section) => [`## ${section.title}`, section.content])];
-    case "source-projects":
-      return projectsSource.split("\n");
-    case "source-package":
-      return packageSource.split("\n");
     case "extension": {
       const skill = file.param ? skillByExtensionId(file.param.toLowerCase().replace(/[^a-z0-9]/g, "")) : undefined;
       if (!skill) return [];

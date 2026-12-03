@@ -1,4 +1,6 @@
 import type { IconType } from "react-icons";
+import { TbRefresh } from "react-icons/tb";
+import { VscVscode } from "react-icons/vsc";
 import { SiDart, SiGit, SiHtml5, SiJavascript, SiLua, SiMysql, SiNodedotjs, SiPython, SiReact, SiRoblox, SiTypescript } from "react-icons/si";
 import { projects } from "@/data/projects";
 import { extensionFile, extensionId, notFoundFile, settingsFile, treeFiles, type FileNode } from "./fs";
@@ -27,6 +29,8 @@ export const skills: SkillEntry[] = [
   { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E", category: 1, index: 2, projectTags: ["JavaScript"] },
   { name: "HTML5/CSS3", icon: SiHtml5, color: "#E44D26", category: 1, index: 3, projectTags: ["HTML", "CSS", "Tailwind"] },
   { name: "Git", icon: SiGit, color: "#F05032", category: 3, index: 0, projectTags: ["Git"] },
+  { name: "VS Code", icon: VscVscode, color: "#3FA9F5", category: 3, index: 1, projectTags: ["VS Code"] },
+  { name: "Rojo", icon: TbRefresh, color: "#E13835", category: 3, index: 2, projectTags: ["Rojo"] },
 ];
 
 export const skillByExtensionId = (id: string) => skills.find((skill) => extensionId(skill.name) === id);

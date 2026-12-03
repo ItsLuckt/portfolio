@@ -11,8 +11,6 @@ export type ViewKey =
   | "skills"
   | "contact"
   | "legal"
-  | "source-projects"
-  | "source-package"
   | "settings"
   | "extension"
   | "notfound";
@@ -73,11 +71,7 @@ export const tree: TreeNode[] = ([
     ),
   ]),
   folder("skills", [file("skills", "skills/stack.md", "/skills", "markdown", "skills")]),
-  folder("src", [
-    folder("src/data", [file("source-projects", "src/data/projects.ts", "/source/projects", "typescript", "source-projects")]),
-  ]),
   file("legal", "LEGAL.md", "/mentions-legales", "markdown", "legal"),
-  file("package-json", "package.json", "/source/package", "json", "source-package"),
   file("readme", "README.md", "/", "markdown", "readme"),
 ] as TreeNode[]).sort(byName);
 

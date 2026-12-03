@@ -152,7 +152,6 @@ export function StatusBar() {
       <div className="flex min-w-0 items-center">
         {activeFile ? (
           <>
-            {activeFile.kind === "typescript" || activeFile.kind === "json" ? <span className="status-item hidden md:inline-flex">{t("ide.status.ln_col", { line: state.cursor.line, column: state.cursor.column })}</span> : null}
             <span className="status-item hidden lg:inline-flex">UTF-8</span>
             <span className="status-item">{languageLabel[activeFile.kind]}</span>
           </>

@@ -1,21 +1,17 @@
-import { Fragment, useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { X } from "lucide-react";
 import { fileById } from "./catalog";
-import { packageSource, projectsSource } from "./content";
 import { FileIcon } from "./FileIcon";
 import type { FileNode } from "./fs";
 import { ROOT_NAME } from "./fs";
 import { mod, useCommands } from "./commands";
 import { VscContextMenu } from "./Menu";
 import { useWorkbench } from "./store";
-import { CODE_LINE_HEIGHT, CodeView } from "./views/CodeView";
 import { ExtensionView } from "./views/ExtensionView";
 import { ContactView, ExperienceView, ExpertiseView, LegalView, NotFoundView, ReadmeView, SkillsView } from "./views/ProfileViews";
 import { ProjectView, ProjectsIndexView } from "./views/ProjectViews";
 import { SettingsView } from "./views/SettingsView";
-
-const CHAR_WIDTH = 7.8;
 
 function tabLabel(file: FileNode, openFiles: FileNode[]) {
   const duplicate = openFiles.some((other) => other.id !== file.id && other.name === file.name);
@@ -169,10 +165,6 @@ function FileView({ file }: { file: FileNode }) {
       return <ContactView />;
     case "legal":
       return <LegalView />;
-    case "source-projects":
-      return <CodeView source={projectsSource} language="typescript" />;
-    case "source-package":
-      return <CodeView source={packageSource} language="json" />;
     case "settings":
       return <SettingsView />;
     case "extension":
@@ -186,63 +178,17 @@ const scrollMemory = new Map<string, number>();
 
 function EditorPane({ file }: { file: FileNode }) {
   const { t } = useTranslation();
-  const { state, setCursor } = useWorkbench();
   const scrollRef = useRef<HTMLDivElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
-  const [lineCount, setLineCount] = useState(1);
-  const isCode = file.kind === "typescript" || file.kind === "json";
 
   useLayoutEffect(() => {
     const scroller = scrollRef.current;
-    if (!scroller) return;
-    scroller.scrollTop = scrollMemory.get(file.id) ?? 0;
+    if (scroller) scroller.scrollTop = scrollMemory.get(file.id) ?? 0;
   }, [file.id]);
-
-  useEffect(() => {
-    const content = contentRef.current;
-    if (!content) return;
-    const update = () => setLineCount(Math.max(1, Math.ceil(content.offsetHeight / CODE_LINE_HEIGHT)));
-    update();
-    const observer = new ResizeObserver(update);
-    observer.observe(content);
-    return () => observer.disconnect();
-  }, [file.id]);
-
-  const onPointer = (event: MouseEvent<HTMLDivElement>) => {
-    const content = contentRef.current;
-    if (!content) return;
-    const rect = content.getBoundingClientRect();
-    const line = Math.min(lineCount, Math.max(1, Math.floor((event.clientY - rect.top) / CODE_LINE_HEIGHT) + 1));
-    const column = Math.max(1, Math.floor((event.clientX - rect.left) / CHAR_WIDTH) + 1);
-    setCursor({ line, column });
-  };
-
-  const activeLine = state.cursor.line;
-
-  if (!isCode) {
-    return (
-      <div ref={scrollRef} className="editor-scroll" tabIndex={-1} onScroll={(event) => scrollMemory.set(file.id, event.currentTarget.scrollTop)} aria-label={t("ide.editor.content", { name: file.name })}>
-        <div ref={contentRef} key={file.id} className="editor-fade doc-surface">
-          <FileView file={file} />
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div ref={scrollRef} className="editor-scroll" tabIndex={-1} onScroll={(event) => scrollMemory.set(file.id, event.currentTarget.scrollTop)} aria-label={t("ide.editor.content", { name: file.name })}>
-      <div className="editor-surface">
-        <div className="editor-gutter" aria-hidden="true">
-          {Array.from({ length: lineCount }, (_, index) => (
-            <div key={index} className={`gutter-line ${index + 1 === activeLine ? "is-active" : ""}`}>{index + 1}</div>
-          ))}
-        </div>
-        <div ref={contentRef} className="editor-content is-code" onMouseDown={onPointer}>
-          <div className="current-line" style={{ transform: `translateY(${(activeLine - 1) * CODE_LINE_HEIGHT}px)` }} aria-hidden="true" />
-          <div key={file.id} className="editor-fade">
-            <FileView file={file} />
-          </div>
-        </div>
+      <div key={file.id} className="editor-fade doc-surface">
+        <FileView file={file} />
       </div>
     </div>
   );
