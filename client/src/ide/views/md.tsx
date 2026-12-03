@@ -11,7 +11,7 @@ export function Doc({ children }: { children: ReactNode }) {
 export function H1({ children, id }: { children: ReactNode; id?: string }) {
   return (
     <h1 id={id} className="md-h1">
-      <span className="md-mark" aria-hidden="true"># </span>
+      <span className="md-mark" aria-hidden="true">#</span>
       {children}
     </h1>
   );
@@ -20,7 +20,7 @@ export function H1({ children, id }: { children: ReactNode; id?: string }) {
 export function H2({ children, id, icon }: { children: ReactNode; id?: string; icon?: ReactNode }) {
   return (
     <h2 id={id} className="md-h2">
-      <span className="md-mark" aria-hidden="true">## </span>
+      <span className="md-mark" aria-hidden="true">##</span>
       {children}
       {icon ? <span className="ml-2 inline-flex align-middle text-[color:var(--vsc-accent-fg)]">{icon}</span> : null}
     </h2>
@@ -30,7 +30,7 @@ export function H2({ children, id, icon }: { children: ReactNode; id?: string; i
 export function H3({ children }: { children: ReactNode }) {
   return (
     <h3 className="md-h3">
-      <span className="md-mark" aria-hidden="true">### </span>
+      <span className="md-mark" aria-hidden="true">###</span>
       {children}
     </h3>
   );
@@ -127,4 +127,8 @@ export function ActionButton({ children, onClick, href, primary = false, icon }:
 
 export function Tag({ children }: { children: ReactNode }) {
   return <span className="vsc-tag">{children}</span>;
+}
+
+export function Kicker({ children }: { children: ReactNode }) {
+  return <p className="md-kicker">{children}</p>;
 }

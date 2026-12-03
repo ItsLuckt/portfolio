@@ -1,21 +1,40 @@
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import { Blocks, BriefcaseBusiness, Code2, Gamepad2, Languages, Mail, MapPin, Send, Server } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Blocks, BriefcaseBusiness, Code2, Gamepad2, Languages, Mail, MapPin, Send, Server } from "lucide-react";
 import { FaDiscord } from "react-icons/fa";
 import { SiGithub } from "react-icons/si";
 import { useToast } from "@/hooks/use-toast";
 import { CONTACT, skills } from "../catalog";
 import { getExperience, getLegal, getServices, getSpokenLanguages, getTechCategories } from "../content";
-import { fileById } from "../catalog";
-import { FileIcon } from "../FileIcon";
+import { ProjectGrid } from "./ProjectViews";
 import { useWorkbench } from "../store";
-import { ActionButton, Code, Doc, ExternalLink, FileLink, Frontmatter, H1, H2, H3, Hr, LI, P, Quote, UL } from "./md";
+import { ActionButton, Code, Doc, ExternalLink, FileLink, H1, H2, H3, Hr, Kicker, LI, P, Quote, UL } from "./md";
 
-const README_LINKS = ["expertise", "experience", "projects", "skills", "contact", "source-projects"] as const;
+function LuaCard() {
+  const { t } = useTranslation();
+  const lines: ReactNode[] = [
+    <span className="syn-comment">-- {t("ide.cards.code_comment")}</span>,
+    <><span className="syn-keyword">local</span> developer = {"{"}</>,
+    <>{"  "}focus = <span className="syn-type">"{t("hero.focus")}"</span>,</>,
+    <>{"  "}base = <span className="syn-type">"{t("contact.city")}"</span>,</>,
+    <>{"  "}approach = <span className="syn-string">"{t("hero.footer_note")}"</span></>,
+    <>{"}"}</>,
+  ];
+  return (
+    <div className="lua-card" role="img" aria-label={`${t("hero.focus")} · ${t("contact.city")} · ${t("hero.footer_note")}`}>
+      <div className="lua-card-gutter" aria-hidden="true">
+        {lines.map((_, index) => <span key={index}>{String(index + 1).padStart(2, "0")}</span>)}
+      </div>
+      <pre className="lua-card-code" aria-hidden="true">
+        {lines.map((line, index) => <div key={index}>{line}</div>)}
+      </pre>
+    </div>
+  );
+}
 
 export function ReadmeView() {
   const { t } = useTranslation();
-  const { openFile, setPanelOpen, openPalette } = useWorkbench();
+  const { openFile } = useWorkbench();
   const strong = <strong className="font-semibold text-[color:var(--vsc-fg-strong)]" />;
   const focus = [
     { icon: Gamepad2, title: t("hero.focus_roblox"), detail: t("hero.focus_roblox_detail") },
@@ -25,72 +44,44 @@ export function ReadmeView() {
 
   return (
     <Doc>
-      <H1>ItsLuckt</H1>
-      <Quote>{t("hero.badge")}</Quote>
-      <p className="md-display">
-        {t("hero.title_1")} <span className="text-[color:var(--syn-string)]">— {t("hero.focus")}</span>
-      </p>
-      <P lead>{t("hero.title_2")}</P>
-      <P>
+      <Kicker>{t("hero.badge")}</Kicker>
+      <h1 className="hero-title">
+        {t("ide.cards.greeting")}
+        <span className="block text-[color:var(--vsc-accent)]">ItsLuckt.</span>
+      </h1>
+      <p className="hero-lead">
         <Trans i18nKey="hero.description" components={{ 1: strong, 2: strong, 3: strong }} />
-      </P>
-      <div className="mt-6 flex flex-wrap gap-2">
-        <ActionButton primary onClick={() => openFile("projects")}>{t("hero.btn_projects")}</ActionButton>
-        <ActionButton onClick={() => openFile("contact")}>{t("nav.contact_me")}</ActionButton>
-        <ActionButton href={CONTACT.github} icon={<SiGithub className="h-3.5 w-3.5" aria-hidden="true" />}>{t("hero.btn_github")}</ActionButton>
-      </div>
-
-      <H2>{t("hero.focus_label")}</H2>
-      <UL>
-        {focus.map(({ icon: Icon, title, detail }) => (
-          <LI key={title}>
-            <span className="inline-flex items-center gap-2 font-semibold text-[color:var(--vsc-fg-strong)]">
-              <Icon className="h-4 w-4 text-[color:var(--vsc-accent-fg)]" aria-hidden="true" />
-              {title}
-            </span>
-            <span className="text-[color:var(--vsc-fg-muted)]"> — {detail}</span>
-          </LI>
-        ))}
-      </UL>
-
-      <H2>{t("ide.readme.explore")}</H2>
-      <div className="md-table-wrap">
-        <table className="md-table">
-          <tbody>
-            {README_LINKS.map((id) => {
-              const file = fileById(id);
-              if (!file) return null;
-              return (
-                <tr key={id}>
-                  <td className="w-[1%] whitespace-nowrap">
-                    <button type="button" onClick={() => openFile(id)} className="md-link inline-flex items-center gap-2 font-mono text-[13px]">
-                      <FileIcon file={file} />
-                      {file.path}
-                    </button>
-                  </td>
-                  <td className="text-[color:var(--vsc-fg-muted)]">{t(`ide.readme.files.${id}`)}</td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
-
-      <p className="md-tip">
-        <Trans
-          i18nKey="ide.readme.tip"
-          components={[
-            <button key="p" type="button" className="vsc-kbd cursor-pointer" onClick={() => openPalette("files")} />,
-            <button key="j" type="button" className="vsc-kbd cursor-pointer" onClick={() => setPanelOpen(true)} />,
-            <code key="h" className="md-code" />,
-          ]}
-        />
       </p>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <ActionButton primary onClick={() => openFile("projects")} icon={<ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />}>{t("hero.btn_projects")}</ActionButton>
+        <ActionButton href={CONTACT.github} icon={<Code2 className="h-3.5 w-3.5" aria-hidden="true" />}>
+          GitHub<ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </ActionButton>
+      </div>
+
+      <LuaCard />
 
       <Hr />
-      <p className="flex flex-wrap items-center justify-between gap-3 text-[13px] text-[color:var(--vsc-fg-muted)]">
+      <H2>{t("hero.focus_label")}</H2>
+      <div className="focus-grid">
+        {focus.map(({ icon: Icon, title, detail }) => (
+          <div key={title} className="focus-card">
+            <Icon className="h-4 w-4 text-[color:var(--vsc-accent)]" aria-hidden="true" />
+            <h3>{title}</h3>
+            <p>{detail}</p>
+          </div>
+        ))}
+      </div>
+
+      <Hr />
+      <H2>{t("projects.title")}</H2>
+      <p className="section-desc">{t("projects.desc")}</p>
+      <ProjectGrid />
+
+      <Hr />
+      <p className="flex flex-wrap items-center justify-between gap-3 font-mono text-[11.5px] text-[color:var(--vsc-fg-muted)]">
         <span>{t("hero.footer_note")}</span>
-        <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider">
+        <span className="inline-flex items-center gap-1.5 uppercase tracking-wider">
           <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
           {t("contact.city")}
         </span>
@@ -106,7 +97,7 @@ export function ExpertiseView() {
   const services = getServices(t);
   return (
     <Doc>
-      <Frontmatter entries={[["section", <span className="text-[color:var(--syn-string)]">{t("services.badge")}</span>]]} />
+      <Kicker>{t("services.badge")}</Kicker>
       <H1>{t("services.title")}</H1>
       <P lead>{t("services.desc")}</P>
       {services.map((service, index) => {
@@ -130,7 +121,7 @@ export function ExperienceView() {
   const items = getExperience(t);
   return (
     <Doc>
-      <Frontmatter entries={[["section", <span className="text-[color:var(--syn-string)]">{t("experience.badge")}</span>]]} />
+      <Kicker>{t("experience.badge")}</Kicker>
       <H1>{t("experience.title")}</H1>
       <P lead>{t("experience.desc")}</P>
       <ol className="md-timeline">
@@ -158,7 +149,7 @@ export function SkillsView() {
 
   return (
     <Doc>
-      <Frontmatter entries={[["section", <span className="text-[color:var(--syn-string)]">{t("techstack.badge")}</span>]]} />
+      <Kicker>{t("techstack.badge")}</Kicker>
       <H1>{t("techstack.title")}</H1>
       <P lead>{t("techstack.desc")}</P>
       {categories.map((category) => (
@@ -233,7 +224,7 @@ export function ContactView() {
 
   return (
     <Doc>
-      <Frontmatter entries={[["section", <span className="text-[color:var(--syn-string)]">{t("contact.badge")}</span>]]} />
+      <Kicker>{t("contact.badge")}</Kicker>
       <H1>{t("contact.title")}</H1>
       <P lead>{t("contact.desc")}</P>
 
@@ -303,7 +294,7 @@ export function LegalView() {
   const sections = getLegal(t);
   return (
     <Doc>
-      <Frontmatter entries={[["site", <span className="text-[color:var(--syn-string)]">ItsLuckt · {t("contact.legal")}</span>]]} />
+      <Kicker>ItsLuckt · {t("contact.legal")}</Kicker>
       <H1>{t("legal.title")}</H1>
       {sections.map((section, index) => (
         <section key={section.title} className="md-section">

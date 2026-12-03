@@ -54,7 +54,7 @@ export const resolveRoute = (location: string): FileNode => {
 };
 
 export const findFileByQuery = (query: string): FileNode | undefined => {
-  const value = query.trim().toLowerCase().replace(/^\.\//, "").replace(/^portfolio\//, "");
+  const value = query.trim().toLowerCase().replace(/^\.\//, "").replace(/^(itsluckt-)?portfolio\//, "");
   if (!value) return undefined;
   return (
     treeFiles.find((node) => node.path.toLowerCase() === value) ??

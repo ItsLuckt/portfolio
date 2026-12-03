@@ -1,6 +1,9 @@
 import i18n from "@/lib/i18n";
 
 const fr = {
+  title: { workspace: "itsluckt — espace de travail portfolio", tagline: "Portfolio · Roblox / Web" },
+  workspace: { title: "Espace de travail", desc: "Projets Roblox et web, avec du gameplay en Luau." },
+  cards: { details: "Détails du projet", visit: "Visiter le projet", greeting: "Salut, je suis", code_comment: "Ce que je fais, en quelques lignes" },
   activity: { explorer: "Explorateur", search: "Rechercher", projects: "Projets", extensions: "Extensions", account: "Compte", settings: "Paramètres", terminal: "Terminal", more: "Plus" },
   sidebar: { open_editors: "Éditeurs ouverts", collapse_all: "Réduire les dossiers", no_open: "Aucun éditeur ouvert", close_sidebar: "Fermer la barre latérale", resize: "Redimensionner la barre latérale" },
   search: {
@@ -165,6 +168,9 @@ const fr = {
 };
 
 const en: typeof fr = {
+  title: { workspace: "itsluckt — portfolio workspace", tagline: "Portfolio · Roblox / Web" },
+  workspace: { title: "Workspace", desc: "Roblox and web projects, with gameplay written in Luau." },
+  cards: { details: "Project details", visit: "Visit project", greeting: "Hi, I'm", code_comment: "What I do, in a few lines" },
   activity: { explorer: "Explorer", search: "Search", projects: "Projects", extensions: "Extensions", account: "Account", settings: "Settings", terminal: "Terminal", more: "More" },
   sidebar: { open_editors: "Open Editors", collapse_all: "Collapse Folders", no_open: "No open editors", close_sidebar: "Close side bar", resize: "Resize side bar" },
   search: {
@@ -329,6 +335,9 @@ const en: typeof fr = {
 };
 
 const de: typeof fr = {
+  title: { workspace: "itsluckt — Portfolio-Arbeitsbereich", tagline: "Portfolio · Roblox / Web" },
+  workspace: { title: "Arbeitsbereich", desc: "Roblox- und Webprojekte, mit Gameplay in Luau." },
+  cards: { details: "Projektdetails", visit: "Projekt besuchen", greeting: "Hi, ich bin", code_comment: "Was ich mache, in ein paar Zeilen" },
   activity: { explorer: "Explorer", search: "Suchen", projects: "Projekte", extensions: "Erweiterungen", account: "Konto", settings: "Einstellungen", terminal: "Terminal", more: "Mehr" },
   sidebar: { open_editors: "Geöffnete Editoren", collapse_all: "Ordner zuklappen", no_open: "Keine geöffneten Editoren", close_sidebar: "Seitenleiste schließen", resize: "Seitenleiste anpassen" },
   search: {

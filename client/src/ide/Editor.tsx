@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import { useTranslation } from "react-i18next";
-import { ChevronRight, X } from "lucide-react";
+import { X } from "lucide-react";
 import { fileById } from "./catalog";
 import { packageSource, projectsSource } from "./content";
 import { FileIcon } from "./FileIcon";
@@ -116,7 +116,7 @@ function Breadcrumbs({ file }: { file: FileNode }) {
         {file.kind !== "settings" && file.kind !== "extension" ? (
           <li className="flex items-center">
             <button type="button" className="breadcrumb-item" onClick={() => showSidebarView("explorer")}>{ROOT_NAME}</button>
-            <ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-60" aria-hidden="true" />
+            <span className="breadcrumb-sep" aria-hidden="true">/</span>
           </li>
         ) : null}
         {segments.map((segment, index) => {
@@ -127,7 +127,6 @@ function Breadcrumbs({ file }: { file: FileNode }) {
               <li className="flex min-w-0 items-center">
                 {last ? (
                   <span className="breadcrumb-item is-current" aria-current="page">
-                    <FileIcon file={file} />
                     <span className="truncate">{segment}</span>
                   </span>
                 ) : (
@@ -142,7 +141,7 @@ function Breadcrumbs({ file }: { file: FileNode }) {
                     {segment}
                   </button>
                 )}
-                {!last ? <ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-60" aria-hidden="true" /> : null}
+                {!last ? <span className="breadcrumb-sep" aria-hidden="true">/</span> : null}
               </li>
             </Fragment>
           );
@@ -220,6 +219,16 @@ function EditorPane({ file }: { file: FileNode }) {
 
   const activeLine = state.cursor.line;
 
+  if (!isCode) {
+    return (
+      <div ref={scrollRef} className="editor-scroll" tabIndex={-1} onScroll={(event) => scrollMemory.set(file.id, event.currentTarget.scrollTop)} aria-label={t("ide.editor.content", { name: file.name })}>
+        <div ref={contentRef} key={file.id} className="editor-fade doc-surface">
+          <FileView file={file} />
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div ref={scrollRef} className="editor-scroll" tabIndex={-1} onScroll={(event) => scrollMemory.set(file.id, event.currentTarget.scrollTop)} aria-label={t("ide.editor.content", { name: file.name })}>
       <div className="editor-surface">
@@ -228,7 +237,7 @@ function EditorPane({ file }: { file: FileNode }) {
             <div key={index} className={`gutter-line ${index + 1 === activeLine ? "is-active" : ""}`}>{index + 1}</div>
           ))}
         </div>
-        <div ref={contentRef} className={`editor-content ${isCode ? "is-code" : ""}`} onMouseDown={onPointer}>
+        <div ref={contentRef} className="editor-content is-code" onMouseDown={onPointer}>
           <div className="current-line" style={{ transform: `translateY(${(activeLine - 1) * CODE_LINE_HEIGHT}px)` }} aria-hidden="true" />
           <div key={file.id} className="editor-fade">
             <FileView file={file} />

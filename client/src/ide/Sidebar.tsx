@@ -55,9 +55,10 @@ const rowKey = (node: TreeNode) => (node.type === "folder" ? `folder:${node.path
 
 function ExplorerView() {
   const { t } = useTranslation();
-  const { state, openFile, pinFile, toggleFolder, collapseAll, closeFile } = useWorkbench();
+  const { state, openFile, pinFile, toggleFolder, collapseAll } = useWorkbench();
   const rows = useMemo(() => flattenVisible(tree, state.expanded), [state.expanded]);
   const [focused, setFocused] = useState<string | null>(null);
+  const [rootOpen, setRootOpen] = useState(true);
   const treeRef = useRef<HTMLUListElement>(null);
   const activeKey = state.active ?? null;
   const tabbable = focused && rows.some((row) => rowKey(row.node) === focused) ? focused : rows.find((row) => rowKey(row.node) === activeKey) ? activeKey : rows[0] && rowKey(rows[0].node);
@@ -110,40 +111,22 @@ function ExplorerView() {
     }
   };
 
-  const openEditors = state.tabs.map((id) => fileById(id)).filter((file): file is FileNode => Boolean(file));
-
   return (
-    <>
-      <Section title={t("ide.sidebar.open_editors")} defaultOpen={false}>
-        {openEditors.length ? (
-          <ul className="py-0.5">
-            {openEditors.map((file) => (
-              <li key={file.id} className={`tree-row group ${state.active === file.id ? "is-active" : ""}`}>
-                <button type="button" className="flex min-w-0 flex-1 items-center gap-1.5 pl-5 text-left" onClick={() => openFile(file.id)}>
-                  <FileIcon file={file} />
-                  <span className={`truncate ${state.preview === file.id ? "italic" : ""}`}>{file.name}</span>
-                  <span className="truncate text-[11px] text-[color:var(--vsc-fg-muted)]">{file.path.includes("/") ? file.path.split("/").slice(0, -1).join("/") : ""}</span>
-                </button>
-                <button type="button" className="vsc-icon-button mr-1 opacity-0 group-hover:opacity-100 focus:opacity-100" aria-label={`${t("ide.editor.close")} ${file.name}`} onClick={() => closeFile(file.id)}>
-                  <X className="h-3.5 w-3.5" aria-hidden="true" />
-                </button>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="px-5 py-2 text-[12px] text-[color:var(--vsc-fg-muted)]">{t("ide.sidebar.no_open")}</p>
-        )}
-      </Section>
-      <Section
-        title={ROOT_NAME}
-        grow
-        actions={
+    <div className="flex min-h-0 flex-1 flex-col">
+      <div className="explorer-root group">
+        <button type="button" className="flex min-w-0 flex-1 items-center gap-1.5 text-left" aria-expanded={rootOpen} onClick={() => setRootOpen((value) => !value)}>
+          <ChevronDown className={`h-3.5 w-3.5 shrink-0 transition-transform duration-150 ${rootOpen ? "" : "-rotate-90"}`} aria-hidden="true" />
+          <span className="text-[color:var(--icon-json)]" aria-hidden="true">{"{ }"}</span>
+          <span className="truncate">{ROOT_NAME}</span>
+        </button>
+        <span className="opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
           <IconButton label={t("ide.sidebar.collapse_all")} onClick={collapseAll}>
-            <ListCollapse className="h-4 w-4" aria-hidden="true" />
+            <ListCollapse className="h-3.5 w-3.5" aria-hidden="true" />
           </IconButton>
-        }
-      >
-        <ul ref={treeRef} role="tree" aria-label={ROOT_NAME} className="pb-4">
+        </span>
+      </div>
+      {rootOpen ? (
+        <ul ref={treeRef} role="tree" aria-label={ROOT_NAME} className="min-h-0 flex-1 overflow-y-auto pb-3">
           {rows.map((row, index) => {
             const { node, depth } = row;
             const key = rowKey(node);
@@ -160,26 +143,31 @@ function ExplorerView() {
                 aria-selected={active}
                 tabIndex={tabbable === key ? 0 : -1}
                 className={`tree-row tree-animate ${active ? "is-active" : ""}`}
-                style={{ paddingLeft: 8 + depth * 12 }}
+                style={{ paddingLeft: 18 + depth * 14 }}
                 onFocus={() => setFocused(key)}
                 onKeyDown={(event) => onKeyDown(event, index)}
                 onClick={() => (isFolder ? toggleFolder(node.path) : openFile(node.id, { preview: true }))}
                 onDoubleClick={() => !isFolder && pinFile(node.id)}
               >
                 {Array.from({ length: depth }, (_, guide) => (
-                  <span key={guide} className="tree-guide" style={{ left: 14 + guide * 12 }} aria-hidden="true" />
+                  <span key={guide} className="tree-guide" style={{ left: 25 + guide * 14 }} aria-hidden="true" />
                 ))}
-                <span className="flex w-4 shrink-0 justify-center" aria-hidden="true">
-                  {isFolder ? <ChevronRight className={`h-4 w-4 transition-transform duration-150 ${open ? "rotate-90" : ""}`} /> : null}
-                </span>
-                {!isFolder ? <FileIcon file={node} /> : null}
-                <span className="truncate">{node.name}</span>
+                {isFolder ? (
+                  <ChevronRight className={`h-3.5 w-3.5 shrink-0 text-[color:var(--vsc-fg-muted)] transition-transform duration-150 ${open ? "rotate-90" : ""}`} aria-hidden="true" />
+                ) : (
+                  <FileIcon file={node} />
+                )}
+                <span className={`truncate ${state.preview === (isFolder ? "" : node.id) ? "italic" : ""}`}>{node.name}{isFolder ? "/" : ""}</span>
               </li>
             );
           })}
         </ul>
-      </Section>
-    </>
+      ) : <div className="flex-1" />}
+      <div className="workspace-card">
+        <p className="workspace-card-title">{t("ide.workspace.title")}</p>
+        <p>{t("ide.workspace.desc")}</p>
+      </div>
+    </div>
   );
 }
 

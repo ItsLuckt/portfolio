@@ -33,7 +33,7 @@ function Prompt({ cwd = "~/portfolio" }: { cwd?: string }) {
 const pad = (value: string, length: number) => value + " ".repeat(Math.max(1, length - value.length));
 
 function findFolder(path: string): TreeNode[] | null {
-  const clean = path.replace(/^\.?\/?/, "").replace(/^portfolio\/?/, "").replace(/\/$/, "");
+  const clean = path.replace(/^\.?\/?/, "").replace(/^(itsluckt-)?portfolio\/?/, "").replace(/\/$/, "");
   if (!clean || clean === "~" || clean === ".") return tree;
   const walk = (nodes: TreeNode[], parts: string[]): TreeNode[] | null => {
     const [head, ...rest] = parts;

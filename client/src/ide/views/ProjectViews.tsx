@@ -1,68 +1,76 @@
 import { useTranslation } from "react-i18next";
-import { ExternalLink as ExternalIcon, FolderGit2, Play } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, CheckCircle2, ExternalLink as ExternalIcon, Play } from "lucide-react";
 import { SiGithub } from "react-icons/si";
 import { projects, type Project } from "@/data/projects";
 import { useWorkbench } from "../store";
 import { hasLink, projectText } from "../content";
 import { NotFoundView } from "./ProfileViews";
-import { ActionButton, Doc, Frontmatter, H1, H2, LI, P, Tag, UL } from "./md";
+import { Doc, H1, H2, Kicker, P } from "./md";
 
 const isRoblox = (project: Project) => project.category.toLowerCase().includes("roblox");
 
-function ProjectLinks({ project }: { project: Project }) {
-  const { t } = useTranslation();
+function CodePlaceholder({ project }: { project: Project }) {
+  const variable = project.slug.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
   return (
-    <div className="flex flex-wrap gap-2">
-      {hasLink(project.links.demo) ? (
-        <ActionButton primary href={project.links.demo} icon={isRoblox(project) ? <Play className="h-3.5 w-3.5" aria-hidden="true" /> : <ExternalIcon className="h-3.5 w-3.5" aria-hidden="true" />}>
-          {t("project_detail.view_project")}
-        </ActionButton>
-      ) : null}
-      {hasLink(project.links.github) ? (
-        <ActionButton href={project.links.github} icon={<SiGithub className="h-3.5 w-3.5" aria-hidden="true" />}>
-          {t("project_detail.view_code")}
-        </ActionButton>
-      ) : null}
+    <pre className="card-code" aria-hidden="true">
+      <span className="syn-comment">-- {project.slug}</span>{"\n"}
+      <span className="syn-keyword">local</span> {variable} = {"{"}{"\n"}
+      {"  "}stack = <span className="syn-string">"{project.tags.slice(0, 3).join(" · ")}"</span>{"\n"}
+      {"}"}
+    </pre>
+  );
+}
+
+export function ProjectCard({ project }: { project: Project }) {
+  const { t } = useTranslation();
+  const { openFile } = useWorkbench();
+  const text = projectText(t, project);
+  const open = () => openFile(`project:${project.slug}`);
+  return (
+    <article className="project-card">
+      <button type="button" onClick={open} className="project-card-media" aria-label={t("ide.projects_view.open", { name: text.title })}>
+        {project.images?.length ? <img src={project.images[0]} alt="" loading="lazy" /> : <CodePlaceholder project={project} />}
+        <span className="project-card-badge">{text.category}</span>
+      </button>
+      <div className="project-card-body">
+        <p className="project-card-kicker">{text.category}</p>
+        <h3 className="project-card-title">
+          <button type="button" onClick={open}>{text.title}</button>
+        </h3>
+        <p className="project-card-desc">{text.description}</p>
+        <ul className="project-card-tags" aria-label={t("ide.project.technologies")}>
+          {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
+        </ul>
+        <div className="project-card-links">
+          <button type="button" onClick={open}>{t("ide.cards.details")}<ArrowUpRight className="h-3 w-3" aria-hidden="true" /></button>
+          {hasLink(project.links.demo) ? (
+            <a href={project.links.demo} target="_blank" rel="noopener noreferrer">{t("ide.cards.visit")}<ExternalIcon className="h-3 w-3" aria-hidden="true" /></a>
+          ) : null}
+          {hasLink(project.links.github) ? (
+            <a href={project.links.github} target="_blank" rel="noopener noreferrer"><SiGithub className="h-3 w-3" aria-hidden="true" />GitHub</a>
+          ) : null}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+export function ProjectGrid() {
+  return (
+    <div className="project-grid">
+      {projects.map((project) => <ProjectCard key={project.slug} project={project} />)}
     </div>
   );
 }
 
 export function ProjectsIndexView() {
   const { t } = useTranslation();
-  const { openFile } = useWorkbench();
   return (
     <Doc>
-      <Frontmatter entries={[["section", <span className="text-[color:var(--syn-string)]">{t("projects.badge")}</span>], ["count", <span className="text-[color:var(--syn-number)]">{projects.length}</span>]]} />
+      <Kicker>{t("projects.badge")}</Kicker>
       <H1>{t("projects.title")}</H1>
       <P lead>{t("projects.desc")}</P>
-      <div className="mt-6 grid gap-4">
-        {projects.map((project) => {
-          const text = projectText(t, project);
-          return (
-            <article key={project.slug} className="project-card">
-              <button type="button" onClick={() => openFile(`project:${project.slug}`)} className="project-card-media" aria-label={t("ide.projects_view.open", { name: text.title })}>
-                {project.images?.length ? (
-                  <img src={project.images[0]} alt="" loading="lazy" className="h-full w-full object-cover" />
-                ) : (
-                  <FolderGit2 className="h-10 w-10 text-[color:var(--vsc-fg-muted)] opacity-40" aria-hidden="true" />
-                )}
-              </button>
-              <div className="flex min-w-0 flex-col p-4 sm:p-5">
-                <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[color:var(--vsc-fg-muted)]">{text.category}</p>
-                <h2 className="mt-1.5 text-lg font-semibold">
-                  <button type="button" onClick={() => openFile(`project:${project.slug}`)} className="md-link text-left">
-                    {text.title}
-                  </button>
-                  <span className="ml-2 font-mono text-xs font-normal text-[color:var(--vsc-fg-muted)]">{project.slug}.md</span>
-                </h2>
-                <p className="mt-2 text-[14px] leading-6 text-[color:var(--vsc-fg)]">{text.description}</p>
-                <div className="mt-3 flex flex-wrap gap-1.5">{project.tags.map((tag) => <Tag key={tag}>{tag}</Tag>)}</div>
-                <div className="mt-4"><ProjectLinks project={project} /></div>
-              </div>
-            </article>
-          );
-        })}
-      </div>
+      <ProjectGrid />
     </Doc>
   );
 }
@@ -74,49 +82,53 @@ export function ProjectView({ slug }: { slug?: string }) {
   if (!project) return <NotFoundView />;
   const text = projectText(t, project);
 
-  const entries: [string, React.ReactNode][] = [
-    ["title", <span className="text-[color:var(--syn-string)]">"{text.title}"</span>],
-    ["category", <span className="text-[color:var(--syn-string)]">"{text.category}"</span>],
-    ["tags", <span>[{project.tags.map((tag, index) => <span key={tag}><span className="text-[color:var(--syn-string)]">"{tag}"</span>{index < project.tags.length - 1 ? ", " : ""}</span>)}]</span>],
-  ];
-  if (hasLink(project.links.demo)) entries.push(["demo", <a href={project.links.demo} target="_blank" rel="noopener noreferrer" className="md-link break-all">{project.links.demo}</a>]);
-  if (hasLink(project.links.github)) entries.push(["github", <a href={project.links.github} target="_blank" rel="noopener noreferrer" className="md-link break-all">{project.links.github}</a>]);
-
   return (
     <Doc>
-      <Frontmatter entries={entries} />
-      <H1>{text.title}</H1>
-      <P lead>{text.description}</P>
-      <div className="mt-5"><ProjectLinks project={project} /></div>
+      <button type="button" onClick={() => openFile("projects")} className="back-link">
+        <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+        {t("project_detail.back")}
+      </button>
 
       {project.images?.length ? (
-        <>
-          <H2>{t("ide.project.screenshots")}</H2>
-          <div className="grid gap-3">
-            {project.images.map((src, index) => (
-              <figure key={src} className="overflow-hidden rounded-md border border-[color:var(--vsc-border)]">
-                <img src={src} alt={`${text.title} — ${index + 1}`} loading="lazy" className="max-h-[420px] w-full object-cover" />
-              </figure>
-            ))}
-          </div>
-        </>
+        <figure className="project-hero">
+          <img src={project.images[0]} alt={text.title} />
+        </figure>
       ) : null}
 
-      <H2>{t("ide.project.overview")}</H2>
-      <P>{text.longDescription}</P>
+      <ul className="project-tags-inline" aria-label={t("ide.project.technologies")}>
+        {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
+      </ul>
+      <Kicker>{text.category}</Kicker>
+      <H1>{text.title}</H1>
+      <P lead>{text.longDescription}</P>
 
-      <H2>{t("project_detail.features")}</H2>
-      <UL>
-        {text.features.map((feature, index) => (
-          <LI key={`${index}-${feature}`} marker={`${index + 1}.`}>{feature}</LI>
-        ))}
-      </UL>
-
-      <H2>{t("ide.project.technologies")}</H2>
-      <div className="flex flex-wrap gap-1.5">{project.tags.map((tag) => <Tag key={tag}>{tag}</Tag>)}</div>
-
-      <div className="mt-10 border-t border-[color:var(--vsc-border)] pt-4">
-        <button type="button" onClick={() => openFile("projects")} className="md-link text-[13px]">← {t("project_detail.back")}</button>
+      <div className="project-detail-grid">
+        <section>
+          <H2 icon={<CheckCircle2 className="h-4 w-4" aria-hidden="true" />}>{t("project_detail.features")}</H2>
+          <ol className="feature-list">
+            {text.features.map((feature, index) => (
+              <li key={`${index}-${feature}`}>
+                <span className="feature-index">{String(index + 1).padStart(2, "0")}</span>
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+        <aside className="project-links-box">
+          <h2>{t("project_detail.links")}</h2>
+          {hasLink(project.links.demo) ? (
+            <a href={project.links.demo} target="_blank" rel="noopener noreferrer" className="vsc-button w-full justify-between">
+              <span className="inline-flex items-center gap-2">{isRoblox(project) ? <Play className="h-3.5 w-3.5" aria-hidden="true" /> : <ExternalIcon className="h-3.5 w-3.5" aria-hidden="true" />}{t("project_detail.view_project")}</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          ) : null}
+          {hasLink(project.links.github) ? (
+            <a href={project.links.github} target="_blank" rel="noopener noreferrer" className="vsc-button vsc-button-secondary w-full justify-between">
+              <span className="inline-flex items-center gap-2"><SiGithub className="h-3.5 w-3.5" aria-hidden="true" />{t("project_detail.view_code")}</span>
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
+          ) : null}
+        </aside>
       </div>
     </Doc>
   );

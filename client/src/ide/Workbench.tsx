@@ -139,6 +139,7 @@ export function Workbench() {
   const overlaySidebar = isCompact;
 
   return (
+    <div className="workbench-shell">
     <div className={`workbench ${isMobile ? "is-mobile" : ""}`}>
       <a href="#editor-main" className="skip-link">{t("ide.editor.skip")}</a>
       <TitleBar />
@@ -171,6 +172,7 @@ export function Workbench() {
       {isMobile ? <MobileNav /> : <StatusBar />}
       <CommandPalette />
       <ConsentNotification />
+    </div>
     </div>
   );
 }

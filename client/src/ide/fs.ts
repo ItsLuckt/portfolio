@@ -58,7 +58,7 @@ const folder = (path: string, children: TreeNode[]): FolderNode => ({
   children: [...children].sort(byName),
 });
 
-export const ROOT_NAME = "portfolio";
+export const ROOT_NAME = "itsluckt-portfolio";
 
 export const tree: TreeNode[] = ([
   folder("about", [
