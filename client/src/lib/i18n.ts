@@ -127,7 +127,9 @@ const resources = {
           {
             title: "Outils",
             skills: [
-              { name: "Git", desc: "Versionning, collaboration efficace et gestion de code source." }
+              { name: "Git", desc: "Versionning, collaboration efficace et gestion de code source." },
+              { name: "VS Code", desc: "Éditeur de code principal, pour le web comme pour le Luau." },
+              { name: "Rojo", desc: "Synchronisation des scripts Luau entre VS Code et Roblox Studio." }
             ]
           },
           {
@@ -171,18 +173,19 @@ const resources = {
             "Logs de sanctions automatique via Webhooks Discord pour le staff"
           ]
         },
-        "portfolio-moderne": {
-          title: "Portfolio Moderne",
-          category: "Développement Web",
-          description: "Ce site portfolio interactif construit avec React, TypeScript et Framer Motion pour des animations fluides.",
-          longDescription: "Ce projet avait pour but de créer une vitrine professionnelle, rapide et esthétique. J'ai choisi une stack moderne (React + Vite) pour la performance, couplée à Framer Motion pour apporter une touche de vie à travers des animations soignées. L'accent a été mis sur l'expérience utilisateur et le responsive design.",
-          features: [
-            "Animations fluides au scroll avec Framer Motion",
-            "Design System cohérent basé sur Tailwind CSS",
-            "Mode sombre immersif avec effets de verre (Glassmorphism)",
-            "Architecture de composants réutilisables",
-            "Performance optimale (Lighthouse score > 90)"
-          ]
+        "bomb-duels": {
+          title: "Bomb Duels",
+          category: "Roblox · Jeu de duel",
+          description: "Jeu de duel sur Roblox : passe la bombe à ton adversaire avant la fin du compte à rebours, sinon elle explose.",
+          longDescription: "Jeu de duel sur Roblox : passe la bombe à ton adversaire avant la fin du compte à rebours, sinon elle explose.",
+          features: []
+        },
+        "railway-tycoon": {
+          title: "Tycoon ferroviaire 2D",
+          category: "Jeu Roblox",
+          description: "Un tycoon en 2D autour de lignes de train. Le jeu est actuellement en cours de développement.",
+          longDescription: "Un tycoon en 2D autour de lignes de train. Le jeu est actuellement en cours de développement.",
+          features: []
         }
       },
       project_detail: {
@@ -379,7 +382,9 @@ const resources = {
           {
             title: "Tools",
             skills: [
-              { name: "Git", desc: "Versioning, effective collaboration, and source code management." }
+              { name: "Git", desc: "Versioning, effective collaboration, and source code management." },
+              { name: "VS Code", desc: "Main code editor, for web work as well as Luau." },
+              { name: "Rojo", desc: "Syncing Luau scripts between VS Code and Roblox Studio." }
             ]
           },
           {
@@ -423,18 +428,19 @@ const resources = {
             "Automatic sanction logs via Discord Webhooks for staff"
           ]
         },
-        "portfolio-moderne": {
-          title: "Modern Portfolio",
-          category: "Web Development",
-          description: "This interactive portfolio website built with React, TypeScript and Framer Motion for fluid animations.",
-          longDescription: "The goal of this project was to create a professional, fast, and aesthetic showcase. I chose a modern stack (React + Vite) for performance, coupled with Framer Motion to bring it to life through polished animations. The focus was on user experience and responsive design.",
-          features: [
-            "Smooth scroll animations with Framer Motion",
-            "Consistent Design System based on Tailwind CSS",
-            "Immersive dark mode with glass effects (Glassmorphism)",
-            "Reusable component architecture",
-            "Optimal performance (Lighthouse score > 90)"
-          ]
+        "bomb-duels": {
+          title: "Bomb Duels",
+          category: "Roblox · Duel game",
+          description: "A duel game on Roblox: pass the bomb to your opponent before the countdown ends, or it explodes.",
+          longDescription: "A duel game on Roblox: pass the bomb to your opponent before the countdown ends, or it explodes.",
+          features: []
+        },
+        "railway-tycoon": {
+          title: "2D Railway Tycoon",
+          category: "Roblox game",
+          description: "A 2D tycoon built around train lines. The game is currently in development.",
+          longDescription: "A 2D tycoon built around train lines. The game is currently in development.",
+          features: []
         }
       },
       project_detail: {
@@ -631,7 +637,9 @@ const resources = {
           {
             title: "Werkzeuge",
             skills: [
-              { name: "Git", desc: "Versionierung, effektive Zusammenarbeit und Quellcodeverwaltung." }
+              { name: "Git", desc: "Versionierung, effektive Zusammenarbeit und Quellcodeverwaltung." },
+              { name: "VS Code", desc: "Hauptcode-Editor, für Web wie für Luau." },
+              { name: "Rojo", desc: "Synchronisierung von Luau-Skripten zwischen VS Code und Roblox Studio." }
             ]
           },
           {
@@ -675,18 +683,19 @@ const resources = {
             "Automatische Sanktionsprotokolle über Discord-Webhooks für das Personal"
           ]
         },
-        "portfolio-moderne": {
-          title: "Modernes Portfolio",
-          category: "Webentwicklung",
-          description: "Diese interaktive Portfolio-Website wurde mit React, TypeScript und Framer Motion für flüssige Animationen erstellt.",
-          longDescription: "Ziel dieses Projekts war es, ein professionelles, schnelles und ästhetisches Schaufenster zu schaffen. Ich entschied mich für einen modernen Stack (React + Vite) für die Leistung, gepaart mit Framer Motion, um es durch ausgefeilte Animationen zum Leben zu erwecken. Der Schwerpunkt lag auf der Benutzererfahrung und dem responsiven Design.",
-          features: [
-            "Flüssige Scroll-Animationen mit Framer Motion",
-            "Konsistentes Design-System basierend auf Tailwind CSS",
-            "Immersiver Dunkelmodus mit Glaseffekten (Glassmorphismus)",
-            "Wiederverwendbare Komponentenarchitektur",
-            "Optimale Leistung (Lighthouse-Ergebnis > 90)"
-          ]
+        "bomb-duels": {
+          title: "Bomb Duels",
+          category: "Roblox · Duell-Spiel",
+          description: "Ein Duell-Spiel auf Roblox: Gib die Bombe an deinen Gegner weiter, bevor der Countdown abläuft – sonst explodiert sie.",
+          longDescription: "Ein Duell-Spiel auf Roblox: Gib die Bombe an deinen Gegner weiter, bevor der Countdown abläuft – sonst explodiert sie.",
+          features: []
+        },
+        "railway-tycoon": {
+          title: "2D-Eisenbahn-Tycoon",
+          category: "Roblox-Spiel",
+          description: "Ein 2D-Tycoon rund um Zuglinien. Das Spiel befindet sich derzeit in Entwicklung.",
+          longDescription: "Ein 2D-Tycoon rund um Zuglinien. Das Spiel befindet sich derzeit in Entwicklung.",
+          features: []
         }
       },
       project_detail: {

@@ -12,6 +12,7 @@ export interface Project {
   };
   color: string;
   images?: string[];
+  status?: "in-development";
 }
 
 export const projects: Project[] = [
@@ -55,20 +56,27 @@ export const projects: Project[] = [
     color: "from-blue-500/20 to-cyan-500/20",
   },
   {
-    slug: "portfolio-moderne",
-    title: "Portfolio Moderne",
-    category: "Web Development",
-    description: "Ce site portfolio interactif construit avec React, TypeScript et Framer Motion pour des animations fluides.",
-    longDescription: "Ce projet avait pour but de créer une vitrine professionnelle, rapide et esthétique. J'ai choisi une stack moderne (React + Vite) pour la performance, couplée à Framer Motion pour apporter une touche de vie à travers des animations soignées. L'accent a été mis sur l'expérience utilisateur et le responsive design.",
-    features: [
-      "Animations fluides au scroll avec Framer Motion",
-      "Design System cohérent basé sur Tailwind CSS",
-      "Mode sombre immersif avec effets de verre (Glassmorphism)",
-      "Architecture de composants réutilisables",
-      "Performance optimale (Lighthouse score > 90)",
-    ],
-    tags: ["React", "TypeScript", "Tailwind", "Framer Motion", "Vite"],
-    links: { demo: "#", github: "https://github.com/ItsLuckt" },
-    color: "from-green-500/20 to-emerald-500/20",
+    slug: "bomb-duels",
+    title: "Bomb Duels",
+    category: "Roblox · Duel Game",
+    description: "Jeu de duel sur Roblox : passe la bombe à ton adversaire avant la fin du compte à rebours, sinon elle explose.",
+    longDescription: "Jeu de duel sur Roblox : passe la bombe à ton adversaire avant la fin du compte à rebours, sinon elle explose.",
+    features: [],
+    tags: ["Roblox", "Luau", "Duel"],
+    links: { demo: "", github: "" },
+    images: ["/BombDuels.png"],
+    color: "from-orange-500/20 to-red-500/20",
+  },
+  {
+    slug: "railway-tycoon",
+    title: "Tycoon ferroviaire 2D",
+    category: "Roblox Game",
+    description: "Un tycoon en 2D autour de lignes de train. Le jeu est actuellement en cours de développement.",
+    longDescription: "Un tycoon en 2D autour de lignes de train. Le jeu est actuellement en cours de développement.",
+    features: [],
+    tags: ["Roblox", "Tycoon", "2D"],
+    links: { demo: "", github: "" },
+    color: "from-amber-500/20 to-yellow-500/20",
+    status: "in-development",
   },
 ];
