@@ -2435,3 +2435,26 @@ button.status-remote:hover {
   .lua-card-gutter { padding: 16px 10px; }
   .lua-card-code { padding: 16px 14px; }
 }
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border: 1px solid color-mix(in srgb, var(--vsc-accent) 55%, transparent);
+  border-radius: 3px;
+  color: var(--vsc-accent);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.status-badge i {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: currentColor;
+}
+@media (min-width: 900px) {
+  .project-detail-grid.is-single { grid-template-columns: minmax(0, 1fr); }
+}
+.project-detail-grid:empty { display: none; }

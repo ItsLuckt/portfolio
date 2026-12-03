@@ -10,15 +10,25 @@ import { Doc, H1, H2, Kicker, P } from "./md";
 const isRoblox = (project: Project) => project.category.toLowerCase().includes("roblox");
 
 function CodePlaceholder({ project }: { project: Project }) {
-  const variable = project.slug.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
+  const { t } = useTranslation();
+  const variable = project.slug.split("-")[0];
   return (
     <pre className="card-code" aria-hidden="true">
       <span className="syn-comment">-- {project.slug}</span>{"\n"}
       <span className="syn-keyword">local</span> {variable} = {"{"}{"\n"}
-      {"  "}stack = <span className="syn-string">"{project.tags.slice(0, 3).join(" · ")}"</span>{"\n"}
+      {project.status ? (
+        <>{"  "}status = <span className="syn-string">"{t("ide.cards.in_development")}"</span>,{"\n"}</>
+      ) : null}
+      {"  "}stack = <span className="syn-type">"{project.tags.slice(0, 3).join(" · ")}"</span>{"\n"}
       {"}"}
     </pre>
   );
+}
+
+function StatusBadge({ project }: { project: Project }) {
+  const { t } = useTranslation();
+  if (project.status !== "in-development") return null;
+  return <span className="status-badge"><i aria-hidden="true" />{t("ide.cards.in_development")}</span>;
 }
 
 export function ProjectCard({ project }: { project: Project }) {
@@ -33,7 +43,10 @@ export function ProjectCard({ project }: { project: Project }) {
         <span className="project-card-badge">{text.category}</span>
       </button>
       <div className="project-card-body">
-        <p className="project-card-kicker">{text.category}</p>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="project-card-kicker">{text.category}</p>
+          <StatusBadge project={project} />
+        </div>
         <h3 className="project-card-title">
           <button type="button" onClick={open}>{text.title}</button>
         </h3>
@@ -98,11 +111,15 @@ export function ProjectView({ slug }: { slug?: string }) {
       <ul className="project-tags-inline" aria-label={t("ide.project.technologies")}>
         {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
       </ul>
-      <Kicker>{text.category}</Kicker>
+      <div className="flex flex-wrap items-center gap-3">
+        <Kicker>{text.category}</Kicker>
+        <span className="-mt-[18px]"><StatusBadge project={project} /></span>
+      </div>
       <H1>{text.title}</H1>
       <P lead>{text.longDescription}</P>
 
-      <div className="project-detail-grid">
+      <div className={`project-detail-grid ${text.features.length ? "" : "is-single"}`}>
+        {text.features.length ? (
         <section>
           <H2 icon={<CheckCircle2 className="h-4 w-4" aria-hidden="true" />}>{t("project_detail.features")}</H2>
           <ol className="feature-list">
@@ -114,6 +131,8 @@ export function ProjectView({ slug }: { slug?: string }) {
             ))}
           </ol>
         </section>
+        ) : null}
+        {hasLink(project.links.demo) || hasLink(project.links.github) ? (
         <aside className="project-links-box">
           <h2>{t("project_detail.links")}</h2>
           {hasLink(project.links.demo) ? (
@@ -129,6 +148,7 @@ export function ProjectView({ slug }: { slug?: string }) {
             </a>
           ) : null}
         </aside>
+        ) : null}
       </div>
     </Doc>
   );
